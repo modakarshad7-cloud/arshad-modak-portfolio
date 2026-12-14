@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Adv. Arshad Salim Modak | Law, Tech & Free Legal Hub</title>
-  <meta name="description" content="Adv. Arshad Salim Modak — Bar-enrolled Advocate (Mumbai & Chiplun). Free Central & State Acts, Legal Drafts, Daily Judgments, Student Notes, Poetry & Music." />
+  <meta name="description" content="Adv. Arshad Salim Modak — Bar-enrolled Advocate (Mumbai & Chiplun). Free Central & State Acts and Rules (all 28 States & 8 UTs), Legal Drafts, Latest Legal News, Landmark Judgments, Detailed Law Student Notes, Poetry & Music." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
@@ -12,7 +12,7 @@
   <style>
     :root[data-theme="dark"] {
       --bg: #06080d;
-      --surface: rgba(16, 19, 28, 0.72);
+      --surface: rgba(16, 19, 28, 0.75);
       --surface-solid: #11141e;
       --border: rgba(255, 255, 255, 0.08);
       --border-hover: rgba(16, 185, 129, 0.45);
@@ -24,7 +24,7 @@
     }
     :root[data-theme="light"] {
       --bg: #f6f4ef;
-      --surface: rgba(255, 255, 255, 0.8);
+      --surface: rgba(255, 255, 255, 0.85);
       --surface-solid: #ffffff;
       --border: rgba(15, 23, 42, 0.09);
       --border-hover: rgba(5, 150, 105, 0.45);
@@ -45,10 +45,7 @@
     .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
 
     /* Motion Graphics Background */
-    #motion-canvas {
-      position: fixed; inset: 0; width: 100%; height: 100%;
-      z-index: -2; pointer-events: none;
-    }
+    #motion-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: -2; pointer-events: none; }
     .aurora {
       position: fixed; inset: -20%; z-index: -3; pointer-events: none;
       background:
@@ -65,7 +62,7 @@
     /* Clean Floating Header */
     header {
       position: sticky; top: 16px; z-index: 200;
-      max-width: 1080px; margin: 16px auto 0; padding: 0.65rem 1.2rem;
+      max-width: 1120px; margin: 16px auto 0; padding: 0.65rem 1.2rem;
       background: var(--surface); backdrop-filter: blur(18px);
       border: 1px solid var(--border); border-radius: 999px;
       display: flex; justify-content: space-between; align-items: center;
@@ -78,10 +75,7 @@
       width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
       box-shadow: 0 0 12px var(--accent); animation: pulse 2.4s infinite;
     }
-    @keyframes pulse {
-      0%, 100% { transform: scale(1); opacity: 1; }
-      50% { transform: scale(1.35); opacity: 0.6; }
-    }
+    @keyframes pulse { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.35); opacity: 0.6; } }
     .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
     .pill-btn {
       background: transparent; border: 1px solid var(--border); color: var(--text);
@@ -94,47 +88,45 @@
     /* Interactive Full-Screen Menu Drawer */
     .menu-overlay {
       position: fixed; inset: 0; z-index: 500;
-      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      background: color-mix(in srgb, var(--bg) 94%, transparent);
       backdrop-filter: blur(24px);
       display: flex; flex-direction: column; justify-content: center; align-items: center;
       opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
+      overflow-y: auto; padding: 2rem;
     }
     .menu-overlay.open { opacity: 1; pointer-events: all; }
     .menu-close {
-      position: absolute; top: 28px; right: 32px;
+      position: absolute; top: 24px; right: 28px;
       background: var(--surface); border: 1px solid var(--border); color: var(--text);
       width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
     }
-    .menu-list { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 1rem; }
+    .menu-list { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 0.65rem; }
     .menu-list button {
       background: none; border: none; color: var(--text); cursor: pointer;
-      font-family: 'Instrument Serif', serif; font-size: clamp(2.2rem, 5vw, 3.6rem);
+      font-family: 'Instrument Serif', serif; font-size: clamp(1.9rem, 4.2vw, 3rem);
       transition: color 0.25s ease, transform 0.25s ease;
-      opacity: 0; transform: translateY(20px);
+      opacity: 0; transform: translateY(18px);
     }
     .menu-overlay.open .menu-list button {
       opacity: 1; transform: translateY(0);
-      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1), color 0.2s ease;
+      transition: opacity 0.4s ease, transform 0.4s cubic-bezier(0.22,1,0.36,1), color 0.2s ease;
     }
     .menu-list button:hover { color: var(--accent); transform: translateX(8px); }
 
     /* Main Container */
-    main { max-width: 1080px; margin: 3rem auto 5rem; padding: 0 1.25rem; }
+    main { max-width: 1120px; margin: 2.8rem auto 5rem; padding: 0 1.25rem; }
 
     /* Minimalist Split Hero */
-    .hero {
-      display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 3rem;
-      align-items: center; margin-bottom: 3.5rem;
-    }
+    .hero { display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 3rem; align-items: center; margin-bottom: 3rem; }
     .tag {
       display: inline-flex; align-items: center; gap: 0.45rem;
-      padding: 0.32rem 0.85rem; border-radius: 999px;
+      padding: 0.3rem 0.85rem; border-radius: 999px;
       background: var(--accent-soft); color: var(--accent);
-      font-size: 0.76rem; font-weight: 600; margin-bottom: 1.1rem;
+      font-size: 0.76rem; font-weight: 600; margin-bottom: 1rem;
     }
-    .hero h1 { font-size: clamp(3rem, 6vw, 4.8rem); line-height: 1.02; margin-bottom: 1rem; }
+    .hero h1 { font-size: clamp(2.9rem, 5.8vw, 4.6rem); line-height: 1.03; margin-bottom: 1rem; }
     .hero h1 em { color: var(--accent); font-style: italic; }
-    .hero p { color: var(--muted); font-size: 1rem; max-width: 520px; margin-bottom: 1.8rem; }
+    .hero p { color: var(--muted); font-size: 0.98rem; max-width: 540px; margin-bottom: 1.7rem; }
 
     .portrait-frame {
       position: relative; aspect-ratio: 4/5; border-radius: 26px; overflow: hidden;
@@ -142,20 +134,17 @@
       box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
       animation: gentleFloat 6s ease-in-out infinite;
     }
-    @keyframes gentleFloat {
-      0%, 100% { transform: translateY(0); }
-      50% { transform: translateY(-8px); }
-    }
+    @keyframes gentleFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-8px); } }
     .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .portrait-caption {
       position: absolute; inset: auto 0 0 0; padding: 1.25rem;
       background: linear-gradient(to top, rgba(6,8,13,0.92), transparent); color: #fff;
     }
 
-    /* Buttons with Magnetic Feel */
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+    /* Buttons */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
     .btn {
-      padding: 0.75rem 1.35rem; border-radius: 12px; font-size: 0.86rem; font-weight: 600;
+      padding: 0.72rem 1.25rem; border-radius: 12px; font-size: 0.85rem; font-weight: 600;
       border: 1px solid var(--border); cursor: pointer; text-decoration: none;
       display: inline-flex; align-items: center; gap: 0.45rem;
       transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease, background 0.2s ease;
@@ -164,7 +153,7 @@
     .btn-ghost { background: var(--surface); color: var(--text); backdrop-filter: blur(10px); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    /* Sliding Pill Segmented Navigation (4 Clean Pillars) */
+    /* Sliding Pill Segmented Navigation */
     .seg-nav-wrap {
       position: relative; display: flex; background: var(--surface);
       border: 1px solid var(--border); border-radius: 16px; padding: 0.35rem;
@@ -187,33 +176,32 @@
     /* Panels */
     .panel { display: none; animation: panelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
     .panel.active { display: block; }
-    @keyframes panelIn {
-      from { opacity: 0; transform: translateY(14px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
+    @keyframes panelIn { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: translateY(0); } }
 
     /* Sub-Navigation inside Legal Library */
     .sub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
     .sub-btn {
-      padding: 0.55rem 1.05rem; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 600;
+      padding: 0.55rem 1rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.83rem; font-weight: 600;
       cursor: pointer; transition: all 0.2s ease;
     }
     .sub-btn.active, .sub-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
     .sub-panel { display: none; animation: panelIn 0.3s ease; }
     .sub-panel.active { display: block; }
 
-    /* Search & Filter Bar */
-    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.3rem; }
-    .search-box {
-      flex: 1; min-width: 220px; padding: 0.7rem 1rem; border-radius: 12px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text);
-      font-family: inherit; outline: none;
+    /* Controls (Search & State Dropdown) */
+    .controls { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.35rem; align-items: center; }
+    .search-box, .select-box {
+      padding: 0.72rem 1rem; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--text);
+      font-family: inherit; font-size: 0.9rem; outline: none;
     }
-    .search-box:focus { border-color: var(--accent); }
+    .search-box { flex: 1; min-width: 220px; }
+    .select-box { min-width: 250px; cursor: pointer; }
+    .search-box:focus, .select-box:focus { border-color: var(--accent); }
 
     /* Cards with Spotlight Glow */
-    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.15rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(305px, 1fr)); gap: 1.15rem; }
     .card {
       position: relative; background: var(--surface); border: 1px solid var(--border);
       border-radius: 20px; padding: 1.75rem; backdrop-filter: blur(12px);
@@ -239,15 +227,15 @@
     }
     .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-    /* Reader Modal */
+    /* Modal */
     .modal-bg {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(10px);
+      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(10px);
       display: none; align-items: center; justify-content: center; z-index: 600; padding: 1.2rem;
     }
     .modal-bg.open { display: flex; }
     .modal-box {
       background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px;
-      max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative;
+      max-width: 760px; width: 100%; max-height: 86vh; overflow-y: auto; padding: 2rem; position: relative;
       animation: panelIn 0.25s ease;
     }
     .modal-close {
@@ -257,7 +245,7 @@
     }
     .modal-pre {
       background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
-      padding: 1.2rem; font-size: 0.9rem; white-space: pre-wrap; margin: 1rem 0 1.25rem;
+      padding: 1.3rem; font-size: 0.92rem; white-space: pre-wrap; margin: 1rem 0 1.25rem; line-height: 1.7;
     }
 
     #toast {
@@ -296,12 +284,14 @@
     <button class="menu-close" onclick="toggleMenu(false)">×</button>
     <ul class="menu-list">
       <li><button onclick="jumpTo('practice')">Legal Practice</button></li>
-      <li><button onclick="jumpTo('library', 'acts')">Bare Acts (Multi-Language PDFs)</button></li>
+      <li><button onclick="jumpTo('library', 'central')">Central Acts & Rules</button></li>
+      <li><button onclick="jumpTo('library', 'states')">State & UT Acts & Rules</button></li>
       <li><button onclick="jumpTo('library', 'drafts')">Free Legal Drafts</button></li>
-      <li><button onclick="jumpTo('library', 'judgments')">Daily Judgments</button></li>
-      <li><button onclick="jumpTo('library', 'students')">Law Students Hub</button></li>
+      <li><button onclick="jumpTo('library', 'news')">Latest Legal News & Updates</button></li>
+      <li><button onclick="jumpTo('library', 'landmark')">Landmark Judgments</button></li>
+      <li><button onclick="jumpTo('library', 'students')">Law Students Hub (Syllabus Notes)</button></li>
       <li><button onclick="jumpTo('creative')">Creative Studio & Music</button></li>
-      <li><button onclick="jumpTo('contact')">Contact & Chambers</button></li>
+      <li><button onclick="jumpTo('contact')">Contact & Social Links</button></li>
     </ul>
   </div>
 
@@ -311,10 +301,11 @@
       <div>
         <span class="tag">● Bar Council of Maharashtra & Goa · Mumbai & Chiplun</span>
         <h1 class="serif">Law with <em>clarity</em>,<br>knowledge for <em>all</em>.</h1>
-        <p>Enrolled Advocate (AIBE-XXI), LL.M. Business Law candidate (University of Mumbai), and Aspire Leaders Program alumnus — bridging courtroom practice, free legal education, poetry, and original music.</p>
+        <p>Enrolled Advocate (AIBE-XXI), LL.M. Business Law candidate (University of Mumbai), and Aspire Leaders Program alumnus — bridging courtroom practice, free Central & State Acts, syllabus notes, landmark judgments, poetry, and original music.</p>
         <div class="btn-row">
-          <button class="btn btn-primary magnetic" onclick="jumpTo('library', 'acts')">Explore Free Legal Hub</button>
-          <button class="btn btn-ghost magnetic" onclick="jumpTo('creative')">Watch Music & Poetry</button>
+          <button class="btn btn-primary magnetic" onclick="jumpTo('library', 'central')">Explore Free Legal Hub</button>
+          <button class="btn btn-ghost magnetic" onclick="jumpTo('library', 'students')">Student Syllabus Notes</button>
+          <button class="btn btn-ghost magnetic" onclick="jumpTo('creative')">Music & Writing</button>
         </div>
       </div>
 
@@ -341,29 +332,39 @@
       <div class="grid" id="practice-grid"></div>
     </section>
 
-    <!-- TAB 2: FREE LEGAL LIBRARY (Organized Sub-Tabs) -->
+    <!-- TAB 2: FREE LEGAL LIBRARY -->
     <section id="tab-library" class="panel">
       <div class="sub-tabs">
-        <button class="sub-btn active" data-sub="acts" onclick="switchSub('acts', this)">📜 Central & State Acts</button>
+        <button class="sub-btn active" data-sub="central" onclick="switchSub('central', this)">📜 Central Acts & Rules</button>
+        <button class="sub-btn" data-sub="states" onclick="switchSub('states', this)">🗺️ State & UT Acts & Rules</button>
         <button class="sub-btn" data-sub="drafts" onclick="switchSub('drafts', this)">📝 Legal Drafts</button>
-        <button class="sub-btn" data-sub="judgments" onclick="switchSub('judgments', this)">📰 Daily Judgments</button>
+        <button class="sub-btn" data-sub="news" onclick="switchSub('news', this)">📰 Legal News & Updates</button>
+        <button class="sub-btn" data-sub="landmark" onclick="switchSub('landmark', this)">🏛️ Landmark Judgments</button>
         <button class="sub-btn" data-sub="students" onclick="switchSub('students', this)">🎓 Student Notes</button>
       </div>
 
-      <!-- Sub: Acts -->
-      <div id="sub-acts" class="sub-panel active">
+      <!-- SUB 1: CENTRAL ACTS & RULES -->
+      <div id="sub-central" class="sub-panel active">
         <div class="controls">
-          <input type="text" id="acts-q" class="search-box" placeholder="Search Acts (BNS, Constitution, DPDP, Maharashtra Rent)..." oninput="renderActs()" />
-          <button class="sub-btn active" onclick="setCat('acts','all',this)">All</button>
-          <button class="sub-btn" onclick="setCat('acts','criminal',this)">Criminal</button>
-          <button class="sub-btn" onclick="setCat('acts','civil',this)">Civil & Commercial</button>
-          <button class="sub-btn" onclick="setCat('acts','tech',this)">Consumer & Tech</button>
-          <button class="sub-btn" onclick="setCat('acts','mh',this)">Maharashtra Acts</button>
+          <input type="text" id="central-q" class="search-box" placeholder="Search Central Acts & Rules (BNS, BNSS, BSA, DPDP, Contract, IT Rules)..." oninput="renderCentral()" />
+          <button class="sub-btn active" onclick="setCentralCat('all', this)">All</button>
+          <button class="sub-btn" onclick="setCentralCat('criminal', this)">Criminal</button>
+          <button class="sub-btn" onclick="setCentralCat('civil', this)">Civil & Business</button>
+          <button class="sub-btn" onclick="setCentralCat('rules', this)">Central Rules</button>
         </div>
-        <div class="grid" id="acts-grid"></div>
+        <div class="grid" id="central-grid"></div>
       </div>
 
-      <!-- Sub: Drafts -->
+      <!-- SUB 2: ALL 28 STATES & 8 UTs ACTS & RULES -->
+      <div id="sub-states" class="sub-panel">
+        <div class="controls">
+          <select id="state-select" class="select-box" onchange="renderStateActs()"></select>
+          <input type="text" id="state-q" class="search-box" placeholder="Search any specific Act or Rule in the selected State/UT..." oninput="renderStateActs()" />
+        </div>
+        <div class="grid" id="states-grid"></div>
+      </div>
+
+      <!-- SUB 3: LEGAL DRAFTS -->
       <div id="sub-drafts" class="sub-panel">
         <div class="controls">
           <input type="text" id="drafts-q" class="search-box" placeholder="Search free drafts (Consumer Notice, Affidavit, RTI, NDA)..." oninput="renderDrafts()" />
@@ -371,25 +372,34 @@
         <div class="grid" id="drafts-grid"></div>
       </div>
 
-      <!-- Sub: Daily Judgments -->
-      <div id="sub-judgments" class="sub-panel">
+      <!-- SUB 4: LATEST LEGAL NEWS & UPDATES -->
+      <div id="sub-news" class="sub-panel">
         <div class="card" style="margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
           <div>
             <span class="tag" style="margin-bottom: 0.4rem;">● Auto-Updating Daily Feed</span>
-            <h3 class="serif" style="font-size: 1.8rem;">Latest Supreme Court & High Court Updates</h3>
+            <h3 class="serif" style="font-size: 1.85rem;">Latest Indian Legal News & Court Updates</h3>
+            <p>Live daily updates from the Supreme Court, High Courts, and Indian legislative developments.</p>
           </div>
           <div class="btn-row">
-            <a href="https://digiscr.sci.gov.in/" target="_blank" class="btn btn-primary">Supreme Court e-SCR ↗</a>
-            <a href="https://bombayhighcourt.nic.in/ordqry.php" target="_blank" class="btn btn-ghost">Bombay HC ↗</a>
+            <a href="https://digiscr.sci.gov.in/" target="_blank" rel="noopener" class="btn btn-primary">Supreme Court e-SCR ↗</a>
+            <a href="https://bombayhighcourt.nic.in/ordqry.php" target="_blank" rel="noopener" class="btn btn-ghost">Bombay HC ↗</a>
           </div>
         </div>
-        <div class="grid" id="judgments-grid"><p style="color:var(--muted);">Loading daily updates...</p></div>
+        <div class="grid" id="news-grid"><p style="color:var(--muted);">Loading latest legal news...</p></div>
       </div>
 
-      <!-- Sub: Student Notes -->
+      <!-- SUB 5: LANDMARK JUDGMENTS -->
+      <div id="sub-landmark" class="sub-panel">
+        <div class="controls">
+          <input type="text" id="landmark-q" class="search-box" placeholder="Search landmark judgments (Kesavananda, Puttaswamy, Maneka Gandhi, Mohori Bibee)..." oninput="renderLandmark()" />
+        </div>
+        <div class="grid" id="landmark-grid"></div>
+      </div>
+
+      <!-- SUB 6: DETAILED LAW STUDENTS HUB -->
       <div id="sub-students" class="sub-panel">
         <div class="controls">
-          <input type="text" id="students-q" class="search-box" placeholder="Search LL.B., LL.M., and AIBE notes..." oninput="renderStudents()" />
+          <input type="text" id="students-q" class="search-box" placeholder="Search syllabus notes (Constitutional, Contract, BNS/BNSS, Tort, AIBE)..." oninput="renderStudents()" />
         </div>
         <div class="grid" id="students-grid"></div>
       </div>
@@ -401,18 +411,19 @@
         <div class="video-box">
           <iframe src="https://www.youtube.com/embed/dXqm9Rben3Y?rel=0" title="Gulaab - Arshad Modak" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <h3 class="serif" style="font-size: 1.9rem;">Gulaab — Arshad Modak (Official Audio)</h3>
-        <p style="margin-bottom: 1rem;">Original multilingual music, poetry, and lyric videos on YouTube.</p>
+        <h3 class="serif" style="font-size: 1.95rem;">Gulaab — Arshad Modak (Official Audio)</h3>
+        <p style="margin-bottom: 1.1rem;">Original multilingual music, poetry, philosophical essays, and storytelling across platforms.</p>
         <div class="btn-row">
-          <a href="https://youtube.com/@arshadmodak" target="_blank" class="btn btn-primary">YouTube (@arshadmodak) ↗</a>
-          <a href="https://substack.com" target="_blank" class="btn btn-ghost">Substack Essays ↗</a>
-          <a href="https://instagram.com/codered_arshadop" target="_blank" class="btn btn-ghost">Instagram ↗</a>
-          <a href="https://x.com/ModakArshad" target="_blank" class="btn btn-ghost">X (@ModakArshad) ↗</a>
+          <a href="https://www.youtube.com/@arshadmodak" target="_blank" rel="noopener" class="btn btn-primary">YouTube (@arshadmodak) ↗</a>
+          <a href="https://advarshadmodak.substack.com/" target="_blank" rel="noopener" class="btn btn-ghost">Substack Essays ↗</a>
+          <a href="https://www.instagram.com/codered_arshadop" target="_blank" rel="noopener" class="btn btn-ghost">Instagram ↗</a>
+          <a href="https://x.com/ModakArshad" target="_blank" rel="noopener" class="btn btn-ghost">X (Twitter) ↗</a>
+          <a href="https://www.reddit.com/user/CRGArshadOP" target="_blank" rel="noopener" class="btn btn-ghost">Reddit ↗</a>
         </div>
       </div>
     </section>
 
-    <!-- TAB 4: CONTACT (No Phone Number) -->
+    <!-- TAB 4: CONTACT & ALL SOCIAL LINKS (NO MOBILE NUMBER) -->
     <section id="tab-contact" class="panel">
       <div class="grid">
         <div class="card">
@@ -426,7 +437,18 @@
           <p style="margin-bottom: 1rem;">adv.arshadsmodak@gmail.com</p>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="copyText('adv.arshadsmodak@gmail.com', 'Email copied!')">Copy Email</button>
-            <a href="https://linkedin.com/in/arshad-modak" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+          </div>
+        </div>
+        <div class="card">
+          <span class="tag">Social Media</span>
+          <h3 class="serif">Connect Everywhere</h3>
+          <div class="btn-row" style="margin-top: 0.75rem;">
+            <a href="https://www.linkedin.com/in/arshad-modak" target="_blank" rel="noopener" class="btn btn-ghost">LinkedIn ↗</a>
+            <a href="https://www.instagram.com/codered_arshadop" target="_blank" rel="noopener" class="btn btn-ghost">Instagram ↗</a>
+            <a href="https://www.youtube.com/@arshadmodak" target="_blank" rel="noopener" class="btn btn-ghost">YouTube ↗</a>
+            <a href="https://x.com/ModakArshad" target="_blank" rel="noopener" class="btn btn-ghost">X (Twitter) ↗</a>
+            <a href="https://advarshadmodak.substack.com/" target="_blank" rel="noopener" class="btn btn-ghost">Substack ↗</a>
+            <a href="https://www.reddit.com/user/CRGArshadOP" target="_blank" rel="noopener" class="btn btn-ghost">Reddit ↗</a>
           </div>
         </div>
       </div>
@@ -438,7 +460,7 @@
     </footer>
   </main>
 
-  <!-- Reader / Draft / Notes Modal -->
+  <!-- Universal Reader / Draft / Notes Modal -->
   <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">×</button>
@@ -446,8 +468,9 @@
       <h2 id="m-title" class="serif" style="font-size: 2rem;"></h2>
       <div id="m-body" class="modal-pre"></div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyText(modalText, 'Copied!')">📋 Copy</button>
+        <button class="btn btn-primary" onclick="copyText(modalText, 'Copied to clipboard!')">📋 Copy Text</button>
         <button class="btn btn-ghost" onclick="downloadDoc()">⬇ Download (.doc)</button>
+        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
       </div>
     </div>
   </div>
@@ -455,34 +478,63 @@
   <div id="toast">Done!</div>
 
   <script>
-    let actCat = 'all', modalTitle = '', modalText = '';
+    let centralCat = 'all', modalTitle = '', modalText = '';
+    const govPdf = (q) => `https://www.google.com/search?q=${encodeURIComponent(q + ' filetype:pdf site:gov.in OR site:nic.in')}`;
 
-    // Helper: Official Government PDF Search in Selected Language
-    const govPdf = (act, lang) => `https://www.google.com/search?q=${encodeURIComponent(act + ' ' + lang + ' filetype:pdf site:gov.in OR site:nic.in')}`;
-
+    // 1. PRACTICE
     const PRACTICE = [
-      { tag: "Litigation", title: "Civil & Criminal Litigation", short: "Pleadings, legal notices, affidavits, prayer clauses, and appearances.", full: "Representation before the Bombay High Court, City Civil & Sessions Court, and district courts in Ratnagiri & Chiplun." },
-      { tag: "Consumer Law", title: "Consumer Protection", short: "Pre-litigation notices, mediation, and Consumer Commission representation.", full: "Representing consumers against service providers and corporations under the Consumer Protection Act, 2019." },
-      { tag: "Legal Tech", title: "DPDP Act & AI Governance", short: "Data privacy compliance, breach disputes, and ISO 42001 AI governance.", full: "Advising founders and organizations on India's DPDP Act, 2023, verifiable consent flows, and responsible AI governance." },
-      { tag: "ADR", title: "Arbitration & Mediation", short: "Resolution-first alternatives to prolonged courtroom disputes.", full: "Structured negotiation, commercial mediation, and domestic arbitration proceedings." },
-      { tag: "Business Law", title: "Corporate, Contracts & IBC", short: "Contract drafting, startup advisory, labour compliance, and IBC.", full: "Drafting commercial agreements, founder contracts, and workplace compliance policies." },
-      { tag: "IP & WIPO", title: "Intellectual Property", short: "IP protection, unauthorized content takedowns, and WIPO PCT.", full: "Protecting creators and innovators through IP notices, takedowns, and WIPO PCT guidance." }
+      { tag: "Litigation", title: "Civil & Criminal Litigation", short: "Pleadings, legal notices, affidavits, prayer clauses, and appearances.", body: "Representation before the Bombay High Court, City Civil & Sessions Court, and district courts in Ratnagiri & Chiplun." },
+      { tag: "Consumer Law", title: "Consumer Protection", short: "Pre-litigation notices, mediation, and Consumer Commission representation.", body: "Representing consumers against service providers and corporations under the Consumer Protection Act, 2019." },
+      { tag: "Legal Tech", title: "DPDP Act & AI Governance", short: "Data privacy compliance, breach disputes, and ISO 42001 AI governance.", body: "Advising founders and organizations on India's DPDP Act, 2023, verifiable consent flows, and responsible AI governance." },
+      { tag: "ADR", title: "Arbitration & Mediation", short: "Resolution-first alternatives to prolonged courtroom disputes.", body: "Structured negotiation, commercial mediation, and domestic arbitration proceedings." },
+      { tag: "Business Law", title: "Corporate, Contracts & IBC", short: "Contract drafting, startup advisory, labour compliance, and IBC.", body: "Drafting commercial agreements, founder contracts, and workplace compliance policies." },
+      { tag: "IP & WIPO", title: "Intellectual Property", short: "IP protection, unauthorized content takedowns, and WIPO PCT.", body: "Protecting creators and innovators through IP notices, takedowns, and WIPO PCT guidance." }
     ];
 
-    const ACTS = [
-      { cat: "civil", type: "Constitutional", title: "Constitution of India", desc: "Fundamental Rights, Writs, Directive Principles & Federal structure.", pdfs: { en: "https://www.legislative.gov.in/documents/constitution-of-india/constitution-of-india-AjN2EjMtQWa?pageTitle=Constitution-of-India", hi: "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf", mr: "https://www.legislative.gov.in/static/uploads/2025/08/c78ce4e13be9942f8011d79b6044b875.pdf", ur: govPdf("Constitution of India", "Urdu") } },
-      { cat: "criminal", type: "Central · 2023", title: "Bharatiya Nyaya Sanhita (BNS)", desc: "Replaces IPC, 1860 as India's primary substantive criminal law.", pdfs: { en: govPdf("Bharatiya Nyaya Sanhita 2023", "English"), hi: govPdf("Bharatiya Nyaya Sanhita 2023", "Hindi"), mr: govPdf("Bharatiya Nyaya Sanhita 2023", "Marathi"), ur: govPdf("Bharatiya Nyaya Sanhita 2023", "Urdu") } },
-      { cat: "criminal", type: "Central · 2023", title: "Bharatiya Nagarik Suraksha Sanhita (BNSS)", desc: "Replaces CrPC, 1973; Zero FIR, e-trials, and bail procedure.", pdfs: { en: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023", "English"), hi: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023", "Hindi"), mr: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023", "Marathi") } },
-      { cat: "criminal", type: "Central · 2023", title: "Bharatiya Sakshya Adhiniyam (BSA)", desc: "Replaces Indian Evidence Act; primary electronic & digital evidence.", pdfs: { en: govPdf("Bharatiya Sakshya Adhiniyam 2023", "English"), hi: govPdf("Bharatiya Sakshya Adhiniyam 2023", "Hindi"), mr: govPdf("Bharatiya Sakshya Adhiniyam 2023", "Marathi") } },
-      { cat: "civil", type: "Central · 1872", title: "Indian Contract Act, 1872", desc: "Formation, performance, indemnity, guarantee, and breach of contracts.", pdfs: { en: govPdf("Indian Contract Act 1872", "English"), hi: govPdf("Indian Contract Act 1872", "Hindi"), mr: govPdf("Indian Contract Act 1872", "Marathi") } },
-      { cat: "civil", type: "Central · 1908", title: "Code of Civil Procedure (CPC)", desc: "Civil suits, injunctions, execution, and appellate procedure.", pdfs: { en: govPdf("Code of Civil Procedure 1908", "English"), hi: govPdf("Code of Civil Procedure 1908", "Hindi"), mr: govPdf("Code of Civil Procedure 1908", "Marathi") } },
-      { cat: "tech", type: "Central · 2023", title: "DPDP Act, 2023", desc: "India's Digital Personal Data Protection & consent framework.", pdfs: { en: "https://www.meity.gov.in/writereaddata/files/Digital%20Personal%20Data%20Protection%20Act%202023.pdf", hi: govPdf("Digital Personal Data Protection Act 2023", "Hindi") } },
-      { cat: "tech", type: "Central · 2019", title: "Consumer Protection Act, 2019", desc: "Consumer rights, e-commerce liability, and Consumer Commissions.", pdfs: { en: govPdf("Consumer Protection Act 2019", "English"), hi: govPdf("Consumer Protection Act 2019", "Hindi"), mr: govPdf("Consumer Protection Act 2019", "Marathi") } },
-      { cat: "mh", type: "Maharashtra · 1999", title: "Maharashtra Rent Control Act", desc: "Leave & license, tenancy rights, and eviction in Maharashtra.", pdfs: { en: govPdf("Maharashtra Rent Control Act 1999", "English"), mr: govPdf("Maharashtra Rent Control Act 1999", "Marathi") } },
-      { cat: "mh", type: "Maharashtra · 1960", title: "Maharashtra Co-op Societies Act", desc: "Housing societies, redevelopment, conveyance, and member disputes.", pdfs: { en: govPdf("Maharashtra Co-operative Societies Act 1960", "English"), mr: govPdf("Maharashtra Co-operative Societies Act 1960", "Marathi") } },
-      { cat: "mh", type: "Maharashtra · 1958", title: "Maharashtra Stamp Act", desc: "Stamp duty schedules, adjudication, and penalties on instruments.", pdfs: { en: govPdf("Maharashtra Stamp Act 1958", "English"), mr: govPdf("Maharashtra Stamp Act 1958", "Marathi") } }
+    // 2. CENTRAL ACTS & RULES (Multi-Language Official PDFs)
+    const CENTRAL_ACTS = [
+      { cat: "civil", type: "Constitutional", title: "Constitution of India (Updated)", desc: "Fundamental Rights, Writs, Directive Principles & Federal structure.", pdfs: { en: "https://www.legislative.gov.in/documents/constitution-of-india/constitution-of-india-AjN2EjMtQWa?pageTitle=Constitution-of-India", hi: "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf", mr: "https://www.legislative.gov.in/static/uploads/2025/08/c78ce4e13be9942f8011d79b6044b875.pdf", ur: govPdf("Constitution of India Urdu") } },
+      { cat: "criminal", type: "Central Act · 2023", title: "Bharatiya Nyaya Sanhita (BNS), 2023", desc: "Replaces IPC, 1860 as India's primary substantive criminal law.", pdfs: { en: govPdf("Bharatiya Nyaya Sanhita 2023 English"), hi: govPdf("Bharatiya Nyaya Sanhita 2023 Hindi"), mr: govPdf("Bharatiya Nyaya Sanhita 2023 Marathi"), ur: govPdf("Bharatiya Nyaya Sanhita 2023 Urdu") } },
+      { cat: "criminal", type: "Central Act · 2023", title: "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023", desc: "Replaces CrPC, 1973; Zero FIR, e-trials, and bail procedure.", pdfs: { en: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023 English"), hi: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023 Hindi"), mr: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023 Marathi") } },
+      { cat: "criminal", type: "Central Act · 2023", title: "Bharatiya Sakshya Adhiniyam (BSA), 2023", desc: "Replaces Indian Evidence Act; primary electronic & digital evidence.", pdfs: { en: govPdf("Bharatiya Sakshya Adhiniyam 2023 English"), hi: govPdf("Bharatiya Sakshya Adhiniyam 2023 Hindi"), mr: govPdf("Bharatiya Sakshya Adhiniyam 2023 Marathi") } },
+      { cat: "civil", type: "Central Act · 1872", title: "Indian Contract Act, 1872", desc: "Formation, performance, indemnity, guarantee, and breach of contracts.", pdfs: { en: govPdf("Indian Contract Act 1872 English"), hi: govPdf("Indian Contract Act 1872 Hindi"), mr: govPdf("Indian Contract Act 1872 Marathi") } },
+      { cat: "civil", type: "Central Act · 1908", title: "Code of Civil Procedure (CPC), 1908", desc: "Civil suits, injunctions, execution, and appellate procedure.", pdfs: { en: govPdf("Code of Civil Procedure 1908 English"), hi: govPdf("Code of Civil Procedure 1908 Hindi"), mr: govPdf("Code of Civil Procedure 1908 Marathi") } },
+      { cat: "civil", type: "Central Act · 2023", title: "Digital Personal Data Protection (DPDP) Act, 2023", desc: "India's data privacy & verifiable consent law.", pdfs: { en: "https://www.meity.gov.in/writereaddata/files/Digital%20Personal%20Data%20Protection%20Act%202023.pdf", hi: govPdf("Digital Personal Data Protection Act 2023 Hindi") } },
+      { cat: "civil", type: "Central Act · 2019", title: "Consumer Protection Act, 2019", desc: "Consumer rights, e-commerce liability, and Consumer Commissions.", pdfs: { en: govPdf("Consumer Protection Act 2019 English"), hi: govPdf("Consumer Protection Act 2019 Hindi"), mr: govPdf("Consumer Protection Act 2019 Marathi") } },
+      { cat: "rules", type: "Central Rules · 2021", title: "IT (Intermediary Guidelines & Digital Media Ethics Code) Rules, 2021", desc: "Rules governing social media platforms, grievance officers, and takedowns.", pdfs: { en: govPdf("Information Technology Intermediary Guidelines and Digital Media Ethics Code Rules 2021"), hi: govPdf("IT Intermediary Guidelines Rules 2021 Hindi") } },
+      { cat: "rules", type: "Central Rules · 2020", title: "Consumer Protection (E-Commerce) Rules, 2020", desc: "Mandatory disclosures, refund timelines, and duties of e-commerce entities.", pdfs: { en: govPdf("Consumer Protection E-Commerce Rules 2020"), hi: govPdf("Consumer Protection E-Commerce Rules 2020 Hindi") } },
+      { cat: "rules", type: "Central Rules · 2012", title: "Right to Information (RTI) Rules, 2012", desc: "Application fees, formats, and appeal procedures under the RTI Act.", pdfs: { en: govPdf("Right to Information Rules 2012"), hi: govPdf("Right to Information Rules 2012 Hindi") } }
     ];
 
+    // 3. ALL 28 STATES & 8 UNION TERRITORIES OF INDIA
+    const STATES_AND_UTS = [
+      "Maharashtra", "Andhra Pradesh", "Arunachal Pradesh", "Assam", "Bihar", "Chhattisgarh", "Goa", "Gujarat",
+      "Haryana", "Himachal Pradesh", "Jharkhand", "Karnataka", "Kerala", "Madhya Pradesh", "Manipur", "Meghalaya",
+      "Mizoram", "Nagaland", "Odisha", "Punjab", "Rajasthan", "Sikkim", "Tamil Nadu", "Telangana", "Tripura",
+      "Uttar Pradesh", "Uttarakhand", "West Bengal",
+      "Andaman and Nicobar Islands (UT)", "Chandigarh (UT)", "Dadra and Nagar Haveli and Daman and Diu (UT)",
+      "Delhi (NCT)", "Jammu and Kashmir (UT)", "Ladakh (UT)", "Lakshadweep (UT)", "Puducherry (UT)"
+    ];
+
+    const stateSelect = document.getElementById('state-select');
+    STATES_AND_UTS.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s; opt.textContent = s;
+      stateSelect.appendChild(opt);
+    });
+
+    function getStateItems(state) {
+      const clean = state.replace(" (UT)", "").replace(" (NCT)", "");
+      return [
+        { type: `${clean} · Official Portal`, title: `${clean} — All State Acts & Rules Repository`, desc: `Browse all notified State Acts, Amendments, and Rules for ${clean} on India Code / State Govt portals.`, url: govPdf(`${clean} State Acts Rules India Code`) },
+        { type: `${clean} · Property & Rent`, title: `${clean} Rent Control / Tenancy Act & Rules`, desc: `Official legislation governing tenancy, leave & license, and eviction in ${clean}.`, url: govPdf(`${clean} Rent Control Tenancy Act Rules`) },
+        { type: `${clean} · Revenue & Stamp`, title: `${clean} Stamp Act & Land Revenue Code`, desc: `Stamp duty schedules, property registration, and land revenue rules for ${clean}.`, url: govPdf(`${clean} Stamp Act Land Revenue Code`) },
+        { type: `${clean} · Societies & Local`, title: `${clean} Co-operative Societies & Municipal Acts`, desc: `Governs housing societies, co-operatives, and local municipal governance in ${clean}.`, url: govPdf(`${clean} Cooperative Societies Municipal Act`) },
+        { type: `${clean} · Labour & Shops`, title: `${clean} Shops and Establishments Act & Rules`, desc: `Employment regulations, working hours, and registration for businesses in ${clean}.`, url: govPdf(`${clean} Shops and Establishments Act Rules`) }
+      ];
+    }
+
+    // 4. LEGAL DRAFTS
     const DRAFTS = [
       { tag: "Consumer Law", title: "Consumer Legal Notice (15 Days)", short: "Pre-litigation notice for deficiency in service under CPA 2019.", body: "LEGAL NOTICE\n\nDate: [DD/MM/YYYY]\nTo, The Managing Director / Grievance Officer, [Company Name & Address]\n\nSubject: Legal Notice for Deficiency in Service under Consumer Protection Act, 2019.\n\n1. Under instructions from my client [Name], residing at [Address], I serve this Legal Notice.\n2. On [Date], my client availed [Product/Service] vide Invoice [No.] for Rs. [Amount].\n3. Despite complaints dated [Dates], you failed to resolve the issue, amounting to deficiency in service.\n4. Refund Rs. [Amount] + Rs. [Compensation] within 15 days, failing which proceedings shall be initiated before the Consumer Commission.\n\nSincerely,\n[Advocate Name]" },
       { tag: "Court Format", title: "General Sworn Affidavit", short: "Standard affidavit & verification format for courts and authorities.", body: "BEFORE THE [COURT / AUTHORITY]\n\nAFFIDAVIT\n\nI, [Full Name], aged [Age] years, residing at [Address], solemnly affirm on oath:\n1. That I am the [Applicant/Deponent] conversant with the facts.\n2. That [State Fact 1].\n3. That [State Fact 2].\n4. That the above statements are true to my knowledge and belief.\n\nSolemnly affirmed at [City] on [Date].\n\nDEPONENT" },
@@ -490,59 +542,93 @@
       { tag: "Business", title: "Mutual NDA (India)", short: "Clean confidentiality agreement for founders and collaborators.", body: "MUTUAL NON-DISCLOSURE AGREEMENT\n\nBetween [Party A] and [Party B] dated [Date].\n1. Confidential Information shared for [Purpose] shall be kept strictly confidential.\n2. Excludes public domain info or legal disclosures.\n3. Term: [2] years. Governing Law: India (Mumbai Jurisdiction).\n\nParty A: ____________   Party B: ____________" }
     ];
 
-    const NOTES = [
-      { tag: "Constitutional Law", title: "Writs (Articles 32 & 226) Sheet", short: "Habeas Corpus, Mandamus, Prohibition, Certiorari & Quo Warranto.", body: "WRITS IN INDIA\n1. Habeas Corpus: Against illegal detention (State & private).\n2. Mandamus: Commands performance of a mandatory public duty.\n3. Prohibition: Stops a lower court/tribunal from exceeding jurisdiction.\n4. Certiorari: Quashes an order passed without jurisdiction.\n5. Quo Warranto: Challenges illegal claim to a public office.\n\nTIP: Art. 226 (HC) is wider than Art. 32 (SC) as it covers both Fundamental & legal rights." },
-      { tag: "Criminal Law", title: "BNS, BNSS & BSA High-Yield Notes", short: "Key shifts from IPC, CrPC & Indian Evidence Act.", body: "NEW CRIMINAL LAWS (2023)\n• BNS: 358 sections; introduces Community Service, Organised Crime; Sec. 152 replaces Sedition.\n• BNSS: Statutory Zero FIR & e-FIR; mandatory videography of search & seizure; audio-video trials.\n• BSA: Electronic records are Primary Evidence (Sec. 57/61); Sec. 63 replaces Sec. 65B." },
-      { tag: "LL.M. Business Law", title: "Valid Contract (Sec. 10, ICA 1872)", short: "Exam framework with landmark cases.", body: "SECTION 10 ESSENTIALS\n1. Free Consent (Sec. 14)\n2. Competent Parties (Sec. 11 — Mohori Bibee v. Dharmodas Ghose)\n3. Lawful Consideration & Object (Sec. 23)\n4. Not expressly void.\n\nCASES: Balfour v. Balfour, Carlill v. Carbolic Smoke Ball Co." },
-      { tag: "AIBE Prep", title: "AIBE Open-Book Strategy", short: "Bare-act indexing and time-management guide.", body: "AIBE STRATEGY\n1. Carry only unannotated Bare Acts.\n2. Master the Index (Table of Contents) to find sections in <45 seconds.\n3. Prioritize Constitution, BNS/BNSS, CPC, BSA, Contract & Ethics.\n4. No negative marking — attempt all 100 questions." }
+    // 5. LANDMARK JUDGMENTS
+    const LANDMARK = [
+      { tag: "Constitutional · 1973", title: "Kesavananda Bharati v. State of Kerala", short: "Established the Basic Structure Doctrine limiting Parliament's amending power.", body: "CASE: Kesavananda Bharati v. State of Kerala (1973) 4 SCC 225\nBENCH: 13-Judge Constitution Bench (7:6 majority)\n\nKEY RATIO:\nParliament can amend any part of the Constitution under Article 368, including Fundamental Rights, PROVIDED it does not alter or destroy the 'Basic Structure' of the Constitution (e.g., supremacy of the Constitution, judicial review, federalism, secularism, democracy)." },
+      { tag: "Fundamental Rights · 2017", title: "Justice K.S. Puttaswamy v. Union of India", short: "Unanimously held that the Right to Privacy is a Fundamental Right under Art. 21.", body: "CASE: Justice K.S. Puttaswamy (Retd.) v. Union of India (2017) 10 SCC 1\nBENCH: 9-Judge Constitution Bench (Unanimous)\n\nKEY RATIO:\n1. Right to Privacy is an intrinsic part of Right to Life and Personal Liberty under Article 21.\n2. Overruled M.P. Sharma and Kharak Singh.\n3. Laid down the 3-fold Proportionality Test for any state intrusion into privacy: Legality, Legitimate State Aim, and Proportionality. Directly paved the way for India's DPDP Act, 2023." },
+      { tag: "Article 21 · 1978", title: "Maneka Gandhi v. Union of India", short: "Expanded 'Procedure Established by Law' to mean fair, just, and reasonable.", body: "CASE: Maneka Gandhi v. Union of India (1978) 1 SCC 248\n\nKEY RATIO:\n1. Interlinked Articles 14, 19, and 21 (the 'Golden Triangle').\n2. Any procedure depriving a person of life or personal liberty under Article 21 must be 'just, fair, and reasonable', not arbitrary or oppressive.\n3. Right to travel abroad is part of personal liberty." },
+      { tag: "Contract Law · 1903", title: "Mohori Bibee v. Dharmodas Ghose", short: "A contract entered into by a minor is void ab initio.", body: "CASE: Mohori Bibee v. Dharmodas Ghose (1903) ILR 30 Cal 539 (Privy Council)\n\nKEY RATIO:\nUnder Section 11 of the Indian Contract Act, 1872, a minor is incompetent to contract. Therefore, an agreement with a minor is void ab initio (void from the very beginning), not merely voidable." },
+      { tag: "Criminal & Women's Rights · 1997", title: "Vishaka v. State of Rajasthan", short: "Laid down binding guidelines against workplace sexual harassment (led to POSH Act).", body: "CASE: Vishaka v. State of Rajasthan (1997) 6 SCC 241\n\nKEY RATIO:\nSexual harassment at the workplace violates Articles 14, 19(1)(g), and 21. In the absence of domestic legislation, the Supreme Court used international conventions (CEDAW) to issue binding Vishaka Guidelines, later codified into the POSH Act, 2013." }
     ];
 
-    // Renderers
+    // 6. DETAILED SYLLABUS-ORIENTED STUDENT NOTES
+    const NOTES = [
+      { tag: "LL.B. / LL.M. · Constitutional Law", title: "Unit 1: Fundamental Rights, Writs (Art. 32 & 226) & Basic Structure", short: "Complete exam-ready syllabus notes with Articles, tests, and case citations.", body: "CONSTITUTIONAL LAW — SYLLABUS NOTES\n\n1. THE GOLDEN TRIANGLE (Art. 14, 19, 21)\n• Art. 14 (Equality): Equality before law (British) + Equal protection of laws (US). Test of Reasonable Classification: (a) Intelligible Differentia, (b) Rational Nexus.\n• Art. 19: Six freedoms available ONLY to citizens, subject to reasonable restrictions.\n• Art. 21: Life & Personal Liberty — expanded in Maneka Gandhi (1978) to include dignity, privacy (Puttaswamy), and speedy trial.\n\n2. WRIT JURISDICTION (Art. 32 vs. Art. 226)\n• Habeas Corpus: Against illegal detention (State & private).\n• Mandamus: Commands a public authority to perform a mandatory public duty.\n• Prohibition: Stops a lower court/tribunal from exceeding jurisdiction.\n• Certiorari: Quashes an order passed without jurisdiction or error apparent on face of record.\n• Quo Warranto: Challenges illegal claim to a public office.\n* Exam Distinction: Art. 226 (High Court) is WIDER than Art. 32 (SC) because HCs can enforce both Fundamental Rights and ordinary legal rights." },
+      { tag: "LL.B. / LL.M. · Contract Law", title: "Unit 2: Formation, Essentials (Sec. 10), Breach & Remedies (ICA 1872)", short: "Structured University of Mumbai LL.B./LL.M. answer framework.", body: "LAW OF CONTRACT (INDIAN CONTRACT ACT, 1872)\n\n1. ESSENTIALS OF A VALID CONTRACT (Section 10)\n• Offer & Acceptance (Sec. 2(a), 2(b)) — Carlill v. Carbolic Smoke Ball Co. (General Offer); Lalman Shukla v. Gauri Dutt (Communication).\n• Intention to Create Legal Relations — Balfour v. Balfour.\n• Free Consent (Sec. 14): Free from Coercion (15), Undue Influence (16), Fraud (17), Misrepresentation (18), Mistake (20-22).\n• Competent Parties (Sec. 11): Major, sound mind, not disqualified (Mohori Bibee v. Dharmodas Ghose).\n• Lawful Consideration & Object (Sec. 23).\n\n2. REMEDIES FOR BREACH (Sec. 73–75)\n• Sec. 73 (Unliquidated Damages): Compensation for natural/foreseeable loss (Hadley v. Baxendale).\n• Sec. 74 (Liquidated Damages/Penalty): Reasonable compensation not exceeding the stipulated sum.\n• Quantum Meruit & Specific Performance (under Specific Relief Act, 1963)." },
+      { tag: "Criminal Law · BNS / BNSS / BSA", title: "Unit 3: Transition from IPC/CrPC/IEA to BNS, BNSS & BSA (2023)", short: "High-yield comparative syllabus notes for LL.B. & Judiciary prep.", body: "NEW CRIMINAL LAWS (EFFECTIVE JULY 1, 2024)\n\n1. BHARATIYA NYAYA SANHITA (BNS) — Replaces IPC\n• Reduced from 511 to 358 sections.\n• New punishments: Community Service for petty offences.\n• New offences: Organised Crime (Sec. 111), Terrorist Act (Sec. 113), Mob Lynching (Sec. 103(2)).\n• Sedition (124A IPC) replaced with Sec. 152 (Acts endangering sovereignty, unity & integrity).\n\n2. BHARATIYA NAGARIK SURAKSHA SANHITA (BNSS) — Replaces CrPC\n• Statutory backing to Zero FIR & e-FIR (Sec. 173).\n• Mandatory videography of search & seizure (Sec. 105).\n• Mandatory forensic team visit for offences punishable with 7+ years.\n• Strict timelines for framing charges and delivering judgments.\n\n3. BHARATIYA SAKSHYA ADHINIYAM (BSA) — Replaces IEA\n• Electronic/digital records explicitly recognized as Primary Evidence (Sec. 57/61).\n• Sec. 63 replaces Sec. 65B for admissibility certificates of electronic records." },
+      { tag: "Bar Exam · AIBE Prep", title: "AIBE Open-Book Mastery Guide & Weightage Breakdown", short: "Exact subject weightage, bare-act indexing tricks, and exam-day strategy.", body: "ALL INDIA BAR EXAMINATION (AIBE) STRATEGY\n\n1. BARE ACTS RULE: Carry ONLY unannotated Bare Acts (no short notes/case comments).\n2. HIGH-WEIGHTAGE SUBJECTS (Focus 70% of prep here):\n   • Constitutional Law (10 Marks)\n   • Criminal Procedure / BNSS (10 Marks) & CPC (10 Marks)\n   • IPC / BNS (8 Marks) & Evidence / BSA (8 Marks)\n   • Contract, Specific Relief & Property (8 Marks)\n   • Family Law (8 Marks) & Professional Ethics (4 Marks).\n3. SPEED TECHNIQUE: Memorize the Chapter Index of each Bare Act so you locate any section in under 40 seconds.\n4. NO NEGATIVE MARKING: Never leave any of the 100 questions blank." }
+    ];
+
+    // RENDERERS
     function renderPractice() {
       document.getElementById('practice-grid').innerHTML = PRACTICE.map((p, i) => `
-        <div class="card clickable" onclick="openModal('${p.tag}','${p.title}',PRACTICE[${i}].full)">
+        <div class="card clickable" onclick="openItem('practice', ${i})">
           <span class="tag">${p.tag}</span><h3 class="serif">${p.title}</h3><p>${p.short}</p>
           <span class="card-link">View scope →</span>
         </div>`).join('');
       bindSpotlight();
     }
 
-    function renderActs() {
-      const q = document.getElementById('acts-q').value.toLowerCase();
+    function renderCentral() {
+      const q = document.getElementById('central-q').value.toLowerCase();
       const labels = { en: '⬇ English', hi: '⬇ हिन्दी', mr: '⬇ मराठी', ur: '⬇ اردو' };
-      const list = ACTS.filter(a => (actCat === 'all' || a.cat === actCat) && (a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)));
-      document.getElementById('acts-grid').innerHTML = list.map(a => `
+      const list = CENTRAL_ACTS.filter(a => (centralCat === 'all' || a.cat === centralCat) && (a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)));
+      document.getElementById('central-grid').innerHTML = list.map(a => `
         <div class="card">
           <span class="tag">${a.type}</span><h3 class="serif">${a.title}</h3><p style="margin-bottom:1rem;">${a.desc}</p>
           <div class="btn-row">${Object.entries(a.pdfs).map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener" class="btn ${l==='en'?'btn-primary':'btn-ghost'}" style="padding:0.45rem 0.8rem;font-size:0.78rem;">${labels[l]}</a>`).join('')}</div>
-        </div>`).join('') || `<p style="color:var(--muted);">No acts found.</p>`;
+        </div>`).join('') || `<p style="color:var(--muted);">No matching Central Acts or Rules found.</p>`;
+      bindSpotlight();
+    }
+
+    function renderStateActs() {
+      const state = document.getElementById('state-select').value;
+      const q = document.getElementById('state-q').value.trim();
+      let list = getStateItems(state);
+      if (q) {
+        const clean = state.replace(" (UT)", "").replace(" (NCT)", "");
+        list = [{ type: `${clean} · Custom Search`, title: `Search "${q}" in ${clean} Acts & Rules`, desc: `Find official government PDFs for "${q}" in ${clean}.`, url: govPdf(`${clean} ${q} Act Rules`) }, ...list.filter(x => x.title.toLowerCase().includes(q.toLowerCase()) || x.desc.toLowerCase().includes(q.toLowerCase()))];
+      }
+      document.getElementById('states-grid').innerHTML = list.map(a => `
+        <div class="card">
+          <span class="tag">${a.type}</span><h3 class="serif">${a.title}</h3><p style="margin-bottom:1rem;">${a.desc}</p>
+          <a href="${a.url}" target="_blank" rel="noopener" class="btn btn-primary" style="padding:0.5rem 0.95rem;font-size:0.8rem;">⬇ Official PDF / Portal ↗</a>
+        </div>`).join('');
       bindSpotlight();
     }
 
     function renderDrafts() {
       const q = document.getElementById('drafts-q').value.toLowerCase();
-      const list = DRAFTS.filter(d => d.title.toLowerCase().includes(q) || d.short.toLowerCase().includes(q));
-      document.getElementById('drafts-grid').innerHTML = list.map(d => `
-        <div class="card clickable" onclick="openModal('${d.tag}','${d.title}',DRAFTS.find(x=>x.title==='${d.title}').body)">
+      document.getElementById('drafts-grid').innerHTML = DRAFTS.map((d, i) => ({...d, i})).filter(d => d.title.toLowerCase().includes(q) || d.short.toLowerCase().includes(q)).map(d => `
+        <div class="card clickable" onclick="openItem('drafts', ${d.i})">
           <span class="tag">${d.tag}</span><h3 class="serif">${d.title}</h3><p>${d.short}</p>
-          <span class="card-link">Open & Download Free →</span>
-        </div>`).join('');
+          <span class="card-link">Open, Copy & Download Free →</span>
+        </div>`).join('') || `<p style="color:var(--muted);">No drafts found.</p>`;
+      bindSpotlight();
+    }
+
+    function renderLandmark() {
+      const q = document.getElementById('landmark-q').value.toLowerCase();
+      document.getElementById('landmark-grid').innerHTML = LANDMARK.map((l, i) => ({...l, i})).filter(l => l.title.toLowerCase().includes(q) || l.short.toLowerCase().includes(q)).map(l => `
+        <div class="card clickable" onclick="openItem('landmark', ${l.i})">
+          <span class="tag">${l.tag}</span><h3 class="serif">${l.title}</h3><p>${l.short}</p>
+          <span class="card-link">Read Case Ratio →</span>
+        </div>`).join('') || `<p style="color:var(--muted);">No landmark judgments found.</p>`;
       bindSpotlight();
     }
 
     function renderStudents() {
       const q = document.getElementById('students-q').value.toLowerCase();
-      const list = NOTES.filter(n => n.title.toLowerCase().includes(q) || n.short.toLowerCase().includes(q));
-      document.getElementById('students-grid').innerHTML = list.map(n => `
-        <div class="card clickable" onclick="openModal('${n.tag}','${n.title}',NOTES.find(x=>x.title==='${n.title}').body)">
+      document.getElementById('students-grid').innerHTML = NOTES.map((n, i) => ({...n, i})).filter(n => n.title.toLowerCase().includes(q) || n.short.toLowerCase().includes(q)).map(n => `
+        <div class="card clickable" onclick="openItem('students', ${n.i})">
           <span class="tag">${n.tag}</span><h3 class="serif">${n.title}</h3><p>${n.short}</p>
-          <span class="card-link">Read & Download Notes →</span>
-        </div>`).join('');
+          <span class="card-link">Read Detailed Notes & Download →</span>
+        </div>`).join('') || `<p style="color:var(--muted);">No notes found.</p>`;
       bindSpotlight();
     }
 
-    async function loadJudgments() {
-      const grid = document.getElementById('judgments-grid');
+    async function loadLegalNews() {
+      const grid = document.getElementById('news-grid');
       try {
         const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://www.livelaw.in/rss/top-stories");
         const d = await r.json();
@@ -551,15 +637,31 @@
             <div class="card">
               <span class="tag">${i.pubDate.split(' ')[0]}</span>
               <h3 class="serif" style="font-size:1.35rem;">${i.title}</h3>
-              <a href="${i.link}" target="_blank" class="card-link">Read Full Update ↗</a>
+              <a href="${i.link}" target="_blank" rel="noopener" class="card-link">Read Full Legal Update ↗</a>
             </div>`).join('');
           bindSpotlight(); return;
         }
       } catch {}
-      grid.innerHTML = `<div class="card"><h3 class="serif">Official Court Portals</h3><p>Use the Supreme Court e-SCR or Bombay HC buttons above for today's reportable judgments.</p></div>`;
+      grid.innerHTML = `<div class="card"><h3 class="serif">Official Court Portals</h3><p>Use the Supreme Court e-SCR or Bombay HC buttons above for today's latest updates.</p></div>`;
     }
 
-    // Sliding Pill Glider Logic
+    // Navigation & Modals
+    function openItem(type, idx) {
+      const map = { practice: PRACTICE, drafts: DRAFTS, landmark: LANDMARK, students: NOTES };
+      const item = map[type][idx];
+      modalTitle = item.title; modalText = item.body;
+      document.getElementById('m-tag').textContent = item.tag;
+      document.getElementById('m-title').textContent = item.title;
+      document.getElementById('m-body').textContent = item.body;
+      document.getElementById('modal').classList.add('open');
+    }
+    function closeModal() { document.getElementById('modal').classList.remove('open'); }
+    function downloadDoc() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([modalTitle + "\n\n" + modalText], { type: 'application/msword' }));
+      a.download = modalTitle.replace(/[^a-z0-9]/gi, '_') + '.doc';
+      a.click(); showToast('Downloaded (.doc)!');
+    }
     function moveGlider(btn) {
       const g = document.getElementById('seg-glider');
       g.style.width = btn.offsetWidth + 'px';
@@ -578,16 +680,16 @@
       btn.classList.add('active');
       document.getElementById('sub-' + name).classList.add('active');
     }
-    function setCat(sec, val, btn) {
-      actCat = val;
+    function setCentralCat(val, btn) {
+      centralCat = val;
       btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
       btn.classList.add('active');
-      renderActs();
+      renderCentral();
     }
     function toggleMenu(open) {
       const el = document.getElementById('menu-overlay');
       el.classList.toggle('open', open);
-      el.querySelectorAll('button').forEach((b, i) => b.style.transitionDelay = open ? (i * 45) + 'ms' : '0ms');
+      el.querySelectorAll('button').forEach((b, i) => b.style.transitionDelay = open ? (i * 40) + 'ms' : '0ms');
     }
     function jumpTo(tab, sub) {
       toggleMenu(false);
@@ -598,22 +700,6 @@
         if (subBtn) switchSub(sub, subBtn);
       }
       document.getElementById('seg-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
-    // Modal & Utilities
-    function openModal(tag, title, body) {
-      modalTitle = title; modalText = body;
-      document.getElementById('m-tag').textContent = tag;
-      document.getElementById('m-title').textContent = title;
-      document.getElementById('m-body').textContent = body;
-      document.getElementById('modal').classList.add('open');
-    }
-    function closeModal() { document.getElementById('modal').classList.remove('open'); }
-    function downloadDoc() {
-      const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([modalTitle + "\n\n" + modalText], { type: 'application/msword' }));
-      a.download = modalTitle.replace(/[^a-z0-9]/gi, '_') + '.doc';
-      a.click(); showToast('Downloaded (.doc)!');
     }
     function toggleTheme() {
       const r = document.documentElement, isD = r.getAttribute('data-theme') === 'dark';
@@ -630,10 +716,7 @@
       });
     }
     document.querySelectorAll('.magnetic').forEach(btn => {
-      btn.onmousemove = e => {
-        const r = btn.getBoundingClientRect();
-        btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*0.18}px, ${(e.clientY - r.top - r.height/2)*0.18}px)`;
-      };
+      btn.onmousemove = e => { const r = btn.getBoundingClientRect(); btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*0.18}px, ${(e.clientY - r.top - r.height/2)*0.18}px)`; };
       btn.onmouseleave = () => btn.style.transform = 'translate(0,0)';
     });
 
@@ -661,7 +744,7 @@
       requestAnimationFrame(draw);
     })();
 
-    renderPractice(); renderActs(); renderDrafts(); renderStudents(); loadJudgments();
+    renderPractice(); renderCentral(); renderStateActs(); renderDrafts(); renderLandmark(); renderStudents(); loadLegalNews();
     window.onload = resize;
   </script>
 </body>
