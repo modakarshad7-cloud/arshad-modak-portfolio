@@ -48,6 +48,7 @@
 
     main { max-width: 1160px; margin: 2rem auto 5rem; padding: 0 1.25rem; }
 
+    /* Bento Hero */
     .bento-hero { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 1.25rem; margin-bottom: 1.25rem; }
     .bento-card {
       position: relative; background: var(--surface); border: 1px solid var(--border);
@@ -91,6 +92,7 @@
     .stat-pill strong { display: block; font-size: 1.45rem; color: var(--accent); }
     .stat-pill span { font-size: 0.76rem; color: var(--muted); }
 
+    /* Workspace Tabs */
     .workspace-nav {
       display: flex; gap: 0.45rem; background: var(--surface); border: 1px solid var(--border);
       padding: 0.4rem; border-radius: 16px; margin-bottom: 1.5rem; overflow-x: auto;
@@ -125,6 +127,7 @@
     .video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #000; margin-bottom: 1.2rem; }
     .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
       display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.2rem;
@@ -165,6 +168,7 @@
   </header>
 
   <main>
+    <!-- Hero -->
     <section class="bento-hero">
       <div class="bento-card">
         <div class="status-pill">● Bar Council of Maharashtra & Goa · Mumbai & Chiplun</div>
@@ -196,6 +200,7 @@
       <div class="stat-pill"><strong>2 Offices</strong><span>Mumbai & Chiplun</span></div>
     </div>
 
+    <!-- Main Interactive Workspace Tabs -->
     <div class="workspace-nav" id="workspace">
       <button class="ws-tab active" data-target="practice" onclick="switchWorkspace('practice')">⚖️ Practice</button>
       <button class="ws-tab" data-target="acts" onclick="switchWorkspace('acts')">📜 Central & State Acts</button>
@@ -266,7 +271,7 @@
       <div class="grid-3" id="students-grid"></div>
     </div>
 
-    <!-- 6. CREATIVE STUDIO (YOUTUBE FIXED) -->
+    <!-- 6. CREATIVE STUDIO (FIXED YOUTUBE VIDEO) -->
     <div id="panel-creative" class="ws-panel">
       <div class="bento-card" style="margin-bottom: 1.25rem;">
         <div class="video-box">
@@ -298,7 +303,7 @@
       </div>
     </div>
 
-    <!-- 7. CONTACT (MOBILE NUMBER REMOVED) -->
+    <!-- 7. CONTACT -->
     <div id="panel-contact" class="ws-panel">
       <div class="grid-3">
         <div class="bento-card">
@@ -308,9 +313,10 @@
         </div>
         <div class="bento-card">
           <h3 class="serif" style="font-size: 1.75rem; margin-bottom: 0.5rem;">Direct Contact</h3>
-          <p style="color: var(--muted); margin-bottom: 1rem;">adv.arshadsmodak@gmail.com</p>
+          <p style="color: var(--muted); margin-bottom: 1rem;">adv.arshadsmodak@gmail.com<br>+91 93076 01928</p>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="copyText('adv.arshadsmodak@gmail.com', 'Email copied!')">Copy Email</button>
+            <button class="btn btn-ghost" onclick="copyText('+91 93076 01928', 'Phone copied!')">Copy Phone</button>
           </div>
         </div>
         <div class="bento-card">
@@ -331,6 +337,7 @@
     </footer>
   </main>
 
+  <!-- Universal Reader / Draft / Notes Modal -->
   <div class="modal-backdrop" id="modal" onclick="if(event.target===this) closeModal()">
     <div class="modal-content">
       <button class="modal-close" onclick="closeModal()">×</button>
@@ -351,6 +358,7 @@
     const filters = { acts: 'all', drafts: 'all', students: 'all' };
     let currentModalTitle = '', currentModalText = '';
 
+    // 1. PRACTICE AREAS
     const PRACTICE = [
       { title: "Civil & Criminal Litigation", tag: "Litigation", short: "Pleadings, legal notices, affidavits, prayer clauses, and courtroom appearances.", full: "Comprehensive representation before the Bombay High Court, City Civil & Sessions Court, and district courts in Ratnagiri & Chiplun." },
       { title: "Consumer Protection", tag: "Consumer Law", short: "Representing consumers before forums and regulators via negotiation, mediation, or litigation.", full: "Pre-litigation notices, mediation, and representation before District & State Consumer Commissions under the Consumer Protection Act, 2019." },
@@ -360,6 +368,7 @@
       { title: "Intellectual Property", tag: "IP & WIPO PCT", short: "IP protection, unauthorized content disputes, and WIPO PCT awareness.", full: "Copyright/trademark notices, takedown assistance for unauthorized online usage, and WIPO PCT guidance." }
     ];
 
+    // 2. CENTRAL & STATE ACTS (Official India Code & Govt Links)
     const ACTS = [
       { cat: "central-criminal", type: "Central Act · 2023", title: "Bharatiya Nyaya Sanhita (BNS), 2023", desc: "Replaces the Indian Penal Code, 1860 as India's primary substantive criminal law.", url: "https://www.indiacode.nic.in/handle/123456789/20062" },
       { cat: "central-criminal", type: "Central Act · 2023", title: "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023", desc: "Replaces CrPC, 1973; governs criminal procedure, Zero FIR, e-trials, and bail.", url: "https://www.indiacode.nic.in/handle/123456789/20099" },
@@ -378,20 +387,23 @@
       { cat: "state-mh", type: "Maharashtra State Act · 1966", title: "Maharashtra Land Revenue Code, 1966", desc: "7/12 extracts, land revenue, mutations, and revenue court procedures.", url: "https://www.indiacode.nic.in/handle/123456789/16152" }
     ];
 
+    // 3. FREE LEGAL DRAFTS
     const DRAFTS = [
-      { cat: "notices", tag: "Consumer Law", title: "Legal Notice for Deficiency in Service (Consumer)", summary: "Ready-to-use 15-day pre-litigation notice under the Consumer Protection Act, 2019.", body: "LEGAL NOTICE\n\nDate: [DD/MM/YYYY]\nTo,\nThe Managing Director / Grievance Officer,\n[Company Name & Address]\n\nSubject: Legal Notice for Deficiency in Service and Unfair Trade Practice under the Consumer Protection Act, 2019.\n\nSir/Madam,\n1. Under instructions from my client [Client Name], residing at [Address], I hereby serve you with this Legal Notice.\n2. That on [Date], my client availed your service / purchased [Product/Service] vide Invoice No. [Number] for Rs. [Amount].\n3. That despite repeated complaints dated [Dates], you have failed to rectify the defect / refund the amount, amounting to clear deficiency in service.\n4. You are hereby called upon to refund Rs. [Amount] along with Rs. [Compensation] within 15 days of receipt of this notice, failing which my client shall initiate proceedings before the appropriate Consumer Disputes Redressal Commission at your risk and cost.\n\nSincerely,\n[Advocate Name]" },
+      { cat: "notices", tag: "Consumer Law", title: "Legal Notice for Deficiency in Service (Consumer)", summary: "Ready-to-use 15-day pre-litigation notice under the Consumer Protection Act, 2019.", body: "LEGAL NOTICE\n\nDate: [DD/MM/YYYY]\nTo,\nThe Managing Director / Grievance Officer,\n[Company Name & Address]\n\nSubject: Legal Notice for Deficiency in Service and Unfair Trade Practice under the Consumer Protection Act, 2019.\n\nSir/Madam,\n1. Under instructions from my client [Client Name], residing at [Address], I hereby serve you with this Legal Notice.\n2. That on [Date], my client availed your service / purchased [Product/Service] vide Invoice No. [Number] for Rs. [Amount].\n3. That despite repeated complaints dated [Dates], you have failed to rectify the defect / refund the amount, amounting to clear deficiency in service.\n4. You are hereby called upon to refund Rs. [Amount] along with Rs. [Compensation] within 15 days of receipt of this notice, failing which my client shall be constrained to initiate proceedings before the appropriate Consumer Disputes Redressal Commission at your risk and cost.\n\nSincerely,\n[Advocate Name]" },
       { cat: "court", tag: "General Court Draft", title: "General Affidavit Format (India)", summary: "Standard sworn affidavit format for courts, universities, and government authorities.", body: "BEFORE THE [COURT / AUTHORITY NAME]\n\nAFFIDAVIT\n\nI, [Full Name], aged about [Age] years, Indian Inhabitant, residing at [Full Address], do hereby solemnly affirm and state on oath as under:\n\n1. That I am the [Applicant / Deponent] in the present matter and am well conversant with the facts.\n2. That [State Fact 1 clearly].\n3. That [State Fact 2 clearly].\n4. That whatever is stated hereinabove is true and correct to the best of my knowledge and belief.\n\nSolemnly affirmed at [City]\nThis [Day] day of [Month], [Year]\n\nDEPONENT\n\nVERIFICATION\nVerified at [City] on this [Day] day of [Month], [Year] that the contents of paragraphs 1 to 4 are true to my knowledge.\n\nDEPONENT" },
       { cat: "corporate", tag: "Transparency", title: "RTI Application Format (Section 6, RTI Act 2005)", summary: "Structured Right to Information application for Central or Maharashtra Public Authorities.", body: "APPLICATION UNDER SECTION 6(1) OF THE RIGHT TO INFORMATION ACT, 2005\n\nTo,\nThe Public Information Officer (PIO),\n[Name of Department & Office Address]\n\n1. Name of Applicant: [Your Name]\n2. Address: [Your Address]\n3. Particulars of Information Required:\n   (a) [Specific Question 1 with relevant dates/file numbers]\n   (b) [Specific Question 2 — request certified copies if needed]\n4. Period to which information relates: [Year/Period]\n5. Fee Details: Rs. 10/- paid via [IPO / Court Fee Stamp / Online Receipt No.].\n\nI state that I am a citizen of India and the information sought does not fall within the exemptions under Section 8 of the RTI Act.\n\nDate: [DD/MM/YYYY]\nSignature of Applicant" },
       { cat: "corporate", tag: "Startup & Business", title: "Mutual Non-Disclosure Agreement (NDA)", summary: "Clean confidentiality agreement for founders, freelancers, and business discussions.", body: "MUTUAL NON-DISCLOSURE AGREEMENT\n\nThis Agreement is entered into on [Date] between [Party A] and [Party B].\n\n1. PURPOSE: The parties wish to explore a business/professional relationship and may share Confidential Information.\n2. OBLIGATIONS: Each party agrees to keep Confidential Information strictly confidential and use it solely for the Purpose.\n3. EXCLUSIONS: Does not apply to information already in the public domain or required to be disclosed by law.\n4. TERM: Obligations shall survive for [2/3] years from the date of disclosure.\n5. GOVERNING LAW: Governed by the laws of India, with exclusive jurisdiction of courts at Mumbai.\n\nSigned by Party A: ______________   Signed by Party B: ______________" }
     ];
 
+    // 4. LAW STUDENTS HUB (FREE NOTES)
     const NOTES = [
       { cat: "core", tag: "Constitutional Law", title: "Writs Under Articles 32 & 226 — Quick Revision Sheet", summary: "Habeas Corpus, Mandamus, Prohibition, Certiorari & Quo Warranto with key distinctions.", body: "WRITS IN INDIA (ARTICLES 32 & 226)\n\n1. HABEAS CORPUS ('To have the body'): Protects against illegal detention. Can be issued against both State and private individuals.\n2. MANDAMUS ('We command'): Directs a public official/body to perform a mandatory public duty.\n3. PROHIBITION: Issued by a higher court to a lower court/tribunal to prevent it from exceeding jurisdiction (before decision).\n4. CERTIORARI: Quashes an order already passed by a lower court/tribunal without jurisdiction or with error apparent on the face of record.\n5. QUO WARRANTO ('By what authority'): Challenges the legality of a person's claim to a public office.\n\nKEY EXAM TIP: Article 226 (High Court) is WIDER than Article 32 (Supreme Court) because HCs can issue writs for both Fundamental Rights AND 'any other purpose' (legal rights)." },
-      { cat: "core", tag: "Criminal Law", title: "BNS, BNSS & BSA — Key Changes Every Student Must Know", summary: "High-yield comparison points between old IPC/CrPC/IEA and the 2023 Criminal Laws.", body: "HIGH-YIELD CHANGES IN NEW CRIMINAL LAWS (2023)\n\n• BNS (replaces IPC): Reduced from 511 to 358 sections. Introduces 'Community Service' as a punishment, defines 'Organised Crime' & 'Terrorist Act', and replaces Sedition (124A) with Section 152.\n• BNSS (replaces CrPC): Statutory recognition to Zero FIR & e-FIR; mandatory videography of search & seizure; mandatory forensic expert visit for offences punishable with 7+ years; audio-video trials.\n• BSA (replaces IEA): Electronic/digital records are now explicitly Primary Evidence (Section 57/61); Section 63 replaces Section 65B for electronic evidence certificates." },
-      { cat: "llm", tag: "LL.M. Business Law", title: "Essential Elements of a Valid Contract (Sec. 10, ICA 1872)", summary: "Concise LL.B. & LL.M. answer framework with landmark cases.", body: "SECTION 10 — INDIAN CONTRACT ACT, 1872\n\nAll agreements are contracts if made by:\n1. Free Consent (Sec. 14 — free from Coercion, Undue Influence, Fraud, Misrepresentation, Mistake).\n2. Competent Parties (Sec. 11 — Major, Sound Mind, Not Disqualified; see Mohori Bibee v. Dharmodas Ghose).\n3. Lawful Consideration & Lawful Object (Sec. 23).\n4. Not expressly declared void.\n\nLANDMARK CASES TO CITE:\n• Balfour v. Balfour (Intention to create legal relations)\n• Carlill v. Carbolic Smoke Ball Co. (General offer)\n• Lalman Shukla v. Gauri Dutt (Communication of offer)" },
-      { cat: "aibe", tag: "AIBE Exam Prep", title: "AIBE Open-Book Strategy: How to Clear on First Attempt", summary: "Practical bare-act indexing and time-management strategy for Bar Exam candidates.", body: "AIBE OPEN-BOOK STRATEGY\n\n1. CARRY UNANNOTATED BARE ACTS ONLY: No short notes or comments inside bare acts.\n2. MASTER THE INDEX (TABLE OF CONTENTS): 60%+ questions can be solved in under 45 seconds if you know which Act and Chapter a topic sits in.\n3. HIGH-WEIGHTAGE SUBJECTS:\n   • Constitutional Law (10 marks)\n   • Criminal Procedure / BNSS & IPC / BNS (18 marks combined)\n   • CPC (10 marks) & Evidence / BSA (8 marks)\n   • Contract, Family Law & Professional Ethics.\n4. NO NEGATIVE MARKING: Attempt all 100 questions." }
+      { cat: "core", tag: "Criminal Law", title: "BNS, BNSS & BSA — Key Changes Every Student Must Know", summary: "High-yield comparison table points between old IPC/CrPC/IEA and the 2023 Criminal Laws.", body: "HIGH-YIELD CHANGES IN NEW CRIMINAL LAWS (2023)\n\n• BNS (replaces IPC): Reduced from 511 to 358 sections. Introduces 'Community Service' as a punishment, defines 'Organised Crime' & 'Terrorist Act', and replaces Sedition (124A) with Section 152 (acts endangering sovereignty/unity).\n• BNSS (replaces CrPC): Statutory recognition to Zero FIR & e-FIR; mandatory videography of search & seizure; mandatory forensic expert visit for offences punishable with 7+ years; audio-video trials.\n• BSA (replaces IEA): Electronic/digital records are now explicitly Primary Evidence (Section 57/61); Section 63 replaces Section 65B for electronic evidence certificates." },
+      { cat: "llm", tag: "LL.M. Business Law", title: "Essential Elements of a Valid Contract (Sec. 10, ICA 1872)", summary: "Concise LL.B. & LL.M. answer framework with landmark cases.", body: "SECTION 10 — INDIAN CONTRACT ACT, 1872\n\nAll agreements are contracts if made by:\n1. Free Consent (Sec. 14 — free from Coercion, Undue Influence, Fraud, Misrepresentation, Mistake).\n2. Competent Parties (Sec. 11 — Major, Sound Mind, Not Disqualified; see Mohori Bibee v. Dharmodas Ghose).\n3. Lawful Consideration & Lawful Object (Sec. 23).\n4. Not expressly declared void (e.g., restraint of marriage/trade/legal proceedings).\n\nLANDMARK CASES TO CITE:\n• Balfour v. Balfour (Intention to create legal relations)\n• Carlill v. Carbolic Smoke Ball Co. (General offer)\n• Lalman Shukla v. Gauri Dutt (Communication of offer)" },
+      { cat: "aibe", tag: "AIBE Exam Prep", title: "AIBE Open-Book Strategy: How to Clear on First Attempt", summary: "Practical bare-act indexing and time-management strategy for Bar Exam candidates.", body: "AIBE OPEN-BOOK STRATEGY\n\n1. CARRY UNANNOTATED BARE ACTS ONLY: No short notes or comments inside bare acts.\n2. MASTER THE INDEX (TABLE OF CONTENTS): 60%+ questions can be solved in under 45 seconds if you know which Act and Chapter a topic sits in.\n3. HIGH-WEIGHTAGE SUBJECTS (Prioritize these first):\n   • Constitutional Law (10 marks)\n   • Criminal Procedure / BNSS & IPC / BNS (18 marks combined)\n   • CPC (10 marks) & Evidence / BSA (8 marks)\n   • Contract, Family Law & Professional Ethics.\n4. NO NEGATIVE MARKING: Attempt all 100 questions; mark tricky ones and return in the last 20 minutes." }
     ];
 
+    // RENDER FUNCTIONS
     function renderPractice() {
       document.getElementById('practice-grid').innerHTML = PRACTICE.map((p, i) => `
         <div class="bento-card clickable-card" onclick="openModal('${p.tag}', '${p.title}', PRACTICE[${i}].full)">
@@ -442,6 +454,7 @@
       attachGlow();
     }
 
+    // 5. LIVE DAILY JUDGMENTS (Auto-fetching RSS Feed with Fallback)
     async function loadDailyJudgments() {
       const grid = document.getElementById('judgments-grid');
       const fallback = [
