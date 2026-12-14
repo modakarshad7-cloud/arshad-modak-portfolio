@@ -3,344 +3,451 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Adv. Arshad Salim Modak | Law, Tech, Creativity & Free Legal Hub</title>
-  <meta name="description" content="Adv. Arshad Salim Modak — Bar-enrolled Advocate (Mumbai & Chiplun). Free Central & State Acts, Legal Drafts, Daily Judgments, Law Student Notes, Poetry & Music." />
+  <title>Adv. Arshad Salim Modak | Law, Tech & Free Legal Hub</title>
+  <meta name="description" content="Adv. Arshad Salim Modak — Bar-enrolled Advocate (Mumbai & Chiplun). Free Central & State Acts, Legal Drafts, Daily Judgments, Student Notes, Poetry & Music." />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root[data-theme="dark"] {
-      --bg: #09090b; --surface: #121216; --surface-hover: #18181f;
-      --border: rgba(255, 255, 255, 0.09); --border-accent: rgba(16, 185, 129, 0.45);
-      --text: #fafafa; --muted: #a1a1aa; --accent: #10b981;
-      --accent-soft: rgba(16, 185, 129, 0.12); --glow: rgba(16, 185, 129, 0.15);
+      --bg: #06080d;
+      --surface: rgba(16, 19, 28, 0.72);
+      --surface-solid: #11141e;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-hover: rgba(16, 185, 129, 0.45);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+      --glow: rgba(16, 185, 129, 0.16);
     }
     :root[data-theme="light"] {
-      --bg: #f8f6f1; --surface: #ffffff; --surface-hover: #f3f0e8;
-      --border: rgba(24, 24, 27, 0.1); --border-accent: rgba(5, 150, 105, 0.45);
-      --text: #18181b; --muted: #52525b; --accent: #059669;
-      --accent-soft: rgba(5, 150, 105, 0.1); --glow: rgba(5, 150, 105, 0.12);
+      --bg: #f6f4ef;
+      --surface: rgba(255, 255, 255, 0.8);
+      --surface-solid: #ffffff;
+      --border: rgba(15, 23, 42, 0.09);
+      --border-hover: rgba(5, 150, 105, 0.45);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #059669;
+      --accent-soft: rgba(5, 150, 105, 0.1);
+      --glow: rgba(5, 150, 105, 0.12);
     }
 
     * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
     body {
       background: var(--bg); color: var(--text);
       font-family: 'Plus Jakarta Sans', sans-serif; line-height: 1.6;
-      transition: background 0.35s ease, color 0.35s ease; overflow-x: hidden;
+      transition: background 0.4s ease, color 0.4s ease; overflow-x: hidden;
     }
     .serif { font-family: 'Instrument Serif', serif; font-weight: 400; }
 
+    /* Motion Graphics Background */
+    #motion-canvas {
+      position: fixed; inset: 0; width: 100%; height: 100%;
+      z-index: -2; pointer-events: none;
+    }
+    .aurora {
+      position: fixed; inset: -20%; z-index: -3; pointer-events: none;
+      background:
+        radial-gradient(circle at 20% 20%, rgba(16, 185, 129, 0.12), transparent 40%),
+        radial-gradient(circle at 80% 75%, rgba(56, 189, 248, 0.09), transparent 42%);
+      filter: blur(60px);
+      animation: auroraFloat 16s ease-in-out infinite alternate;
+    }
+    @keyframes auroraFloat {
+      0% { transform: translate(0, 0) scale(1); }
+      100% { transform: translate(-3%, 4%) scale(1.08); }
+    }
+
+    /* Clean Floating Header */
     header {
-      position: sticky; top: 14px; z-index: 100; max-width: 1160px; margin: 14px auto 0;
-      padding: 0.7rem 1.25rem; background: color-mix(in srgb, var(--surface) 85%, transparent);
-      backdrop-filter: blur(16px); border: 1px solid var(--border); border-radius: 999px;
-      display: flex; justify-content: space-between; align-items: center; gap: 1rem;
+      position: sticky; top: 16px; z-index: 200;
+      max-width: 1080px; margin: 16px auto 0; padding: 0.65rem 1.2rem;
+      background: var(--surface); backdrop-filter: blur(18px);
+      border: 1px solid var(--border); border-radius: 999px;
+      display: flex; justify-content: space-between; align-items: center;
     }
-    .brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 700; font-size: 0.95rem; text-decoration: none; color: var(--text); }
-    .brand-dot { width: 10px; height: 10px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 12px var(--accent); }
-    .header-actions { display: flex; align-items: center; gap: 0.5rem; }
-    .icon-btn {
-      background: var(--surface-hover); border: 1px solid var(--border); color: var(--text);
-      padding: 0.45rem 0.9rem; border-radius: 999px; font-size: 0.82rem; font-weight: 500; cursor: pointer;
+    .brand {
+      display: flex; align-items: center; gap: 0.6rem;
+      font-weight: 700; font-size: 0.94rem; color: var(--text); text-decoration: none;
     }
-    .icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .brand-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: var(--accent);
+      box-shadow: 0 0 12px var(--accent); animation: pulse 2.4s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.35); opacity: 0.6; }
+    }
+    .nav-actions { display: flex; align-items: center; gap: 0.5rem; }
+    .pill-btn {
+      background: transparent; border: 1px solid var(--border); color: var(--text);
+      padding: 0.45rem 0.95rem; border-radius: 999px; font-size: 0.82rem; font-weight: 600;
+      cursor: pointer; transition: all 0.25s ease;
+    }
+    .pill-btn:hover { border-color: var(--accent); color: var(--accent); }
+    .pill-btn.accent { background: var(--accent); color: #052e16; border-color: var(--accent); }
 
-    main { max-width: 1160px; margin: 2rem auto 5rem; padding: 0 1.25rem; }
-
-    .bento-hero { display: grid; grid-template-columns: 1.55fr 0.85fr; gap: 1.25rem; margin-bottom: 1.25rem; }
-    .bento-card {
-      position: relative; background: var(--surface); border: 1px solid var(--border);
-      border-radius: 22px; padding: 2rem; overflow: hidden; transition: border-color 0.3s ease;
+    /* Interactive Full-Screen Menu Drawer */
+    .menu-overlay {
+      position: fixed; inset: 0; z-index: 500;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(24px);
+      display: flex; flex-direction: column; justify-content: center; align-items: center;
+      opacity: 0; pointer-events: none; transition: opacity 0.35s ease;
     }
-    .bento-card::before {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(500px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 45%);
-      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    .menu-overlay.open { opacity: 1; pointer-events: all; }
+    .menu-close {
+      position: absolute; top: 28px; right: 32px;
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      width: 44px; height: 44px; border-radius: 50%; font-size: 1.4rem; cursor: pointer;
     }
-    .bento-card:hover::before { opacity: 1; }
-    .bento-card:hover { border-color: var(--border-accent); }
-
-    .status-pill {
-      display: inline-flex; align-items: center; gap: 0.4rem; padding: 0.32rem 0.8rem;
-      border-radius: 999px; background: var(--accent-soft); color: var(--accent);
-      font-size: 0.76rem; font-weight: 600; margin-bottom: 1rem;
+    .menu-list { list-style: none; text-align: center; display: flex; flex-direction: column; gap: 1rem; }
+    .menu-list button {
+      background: none; border: none; color: var(--text); cursor: pointer;
+      font-family: 'Instrument Serif', serif; font-size: clamp(2.2rem, 5vw, 3.6rem);
+      transition: color 0.25s ease, transform 0.25s ease;
+      opacity: 0; transform: translateY(20px);
     }
-    .hero-title { font-size: clamp(2.6rem, 5vw, 4.2rem); line-height: 1.04; margin-bottom: 0.9rem; }
-    .hero-title em { color: var(--accent); font-style: italic; }
-    .hero-desc { color: var(--muted); font-size: 0.96rem; max-width: 560px; margin-bottom: 1.5rem; }
+    .menu-overlay.open .menu-list button {
+      opacity: 1; transform: translateY(0);
+      transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22,1,0.36,1), color 0.2s ease;
+    }
+    .menu-list button:hover { color: var(--accent); transform: translateX(8px); }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 0.65rem; }
+    /* Main Container */
+    main { max-width: 1080px; margin: 3rem auto 5rem; padding: 0 1.25rem; }
+
+    /* Minimalist Split Hero */
+    .hero {
+      display: grid; grid-template-columns: 1.35fr 0.75fr; gap: 3rem;
+      align-items: center; margin-bottom: 3.5rem;
+    }
+    .tag {
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      padding: 0.32rem 0.85rem; border-radius: 999px;
+      background: var(--accent-soft); color: var(--accent);
+      font-size: 0.76rem; font-weight: 600; margin-bottom: 1.1rem;
+    }
+    .hero h1 { font-size: clamp(3rem, 6vw, 4.8rem); line-height: 1.02; margin-bottom: 1rem; }
+    .hero h1 em { color: var(--accent); font-style: italic; }
+    .hero p { color: var(--muted); font-size: 1rem; max-width: 520px; margin-bottom: 1.8rem; }
+
+    .portrait-frame {
+      position: relative; aspect-ratio: 4/5; border-radius: 26px; overflow: hidden;
+      border: 1px solid var(--border); background: var(--surface-solid);
+      box-shadow: 0 25px 60px rgba(0, 0, 0, 0.35);
+      animation: gentleFloat 6s ease-in-out infinite;
+    }
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+    .portrait-frame img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .portrait-caption {
+      position: absolute; inset: auto 0 0 0; padding: 1.25rem;
+      background: linear-gradient(to top, rgba(6,8,13,0.92), transparent); color: #fff;
+    }
+
+    /* Buttons with Magnetic Feel */
+    .btn-row { display: flex; flex-wrap: wrap; gap: 0.7rem; }
     .btn {
-      padding: 0.7rem 1.2rem; border-radius: 11px; font-size: 0.85rem; font-weight: 600;
+      padding: 0.75rem 1.35rem; border-radius: 12px; font-size: 0.86rem; font-weight: 600;
       border: 1px solid var(--border); cursor: pointer; text-decoration: none;
-      transition: all 0.2s ease; display: inline-flex; align-items: center; gap: 0.4rem;
+      display: inline-flex; align-items: center; gap: 0.45rem;
+      transition: transform 0.2s cubic-bezier(0.22,1,0.36,1), border-color 0.2s ease, background 0.2s ease;
     }
     .btn-primary { background: var(--accent); color: #052e16; border-color: var(--accent); }
-    .btn-primary:hover { transform: translateY(-2px); filter: brightness(1.08); }
-    .btn-ghost { background: var(--surface-hover); color: var(--text); }
+    .btn-ghost { background: var(--surface); color: var(--text); backdrop-filter: blur(10px); }
     .btn-ghost:hover { border-color: var(--accent); color: var(--accent); }
 
-    .portrait-card { padding: 0; display: flex; flex-direction: column; justify-content: flex-end; min-height: 340px; }
-    .portrait-card img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s ease; }
-    .portrait-card:hover img { transform: scale(1.04); }
-    .portrait-overlay { position: relative; z-index: 2; padding: 1.4rem; background: linear-gradient(to top, rgba(9,9,11,0.92), transparent); color: #fff; }
-
-    .stats-strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; margin-bottom: 2rem; }
-    .stat-pill { background: var(--surface); border: 1px solid var(--border); border-radius: 16px; padding: 1.1rem; text-align: center; }
-    .stat-pill strong { display: block; font-size: 1.45rem; color: var(--accent); }
-    .stat-pill span { font-size: 0.76rem; color: var(--muted); }
-
-    .workspace-nav {
-      display: flex; gap: 0.45rem; background: var(--surface); border: 1px solid var(--border);
-      padding: 0.4rem; border-radius: 16px; margin-bottom: 1.5rem; overflow-x: auto;
+    /* Sliding Pill Segmented Navigation (4 Clean Pillars) */
+    .seg-nav-wrap {
+      position: relative; display: flex; background: var(--surface);
+      border: 1px solid var(--border); border-radius: 16px; padding: 0.35rem;
+      margin-bottom: 2rem; backdrop-filter: blur(14px);
     }
-    .ws-tab {
-      flex: 1; white-space: nowrap; padding: 0.75rem 1rem; border-radius: 11px; border: none;
-      background: transparent; color: var(--muted); font-family: inherit; font-size: 0.86rem;
-      font-weight: 600; cursor: pointer; transition: all 0.2s ease;
+    .seg-glider {
+      position: absolute; top: 0.35rem; bottom: 0.35rem; left: 0.35rem;
+      background: var(--accent); border-radius: 12px;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 0;
     }
-    .ws-tab.active { background: var(--accent); color: #052e16; }
-    .ws-panel { display: none; animation: fadeIn 0.35s ease; }
-    .ws-panel.active { display: block; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
-
-    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 1.15rem; }
-    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 1.15rem; }
-    .clickable-card { cursor: pointer; }
-    .learn-more { display: inline-block; margin-top: 0.9rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; }
-
-    .controls-bar { display: flex; flex-wrap: wrap; gap: 0.65rem; margin-bottom: 1.35rem; align-items: center; }
-    .search-input {
-      flex: 1; min-width: 220px; padding: 0.7rem 1rem; border-radius: 11px;
-      border: 1px solid var(--border); background: var(--surface); color: var(--text); font-family: inherit; outline: none;
+    .seg-btn {
+      position: relative; z-index: 1; flex: 1; padding: 0.8rem 0.5rem;
+      border: none; background: transparent; color: var(--muted);
+      font-family: inherit; font-size: 0.88rem; font-weight: 600; cursor: pointer;
+      transition: color 0.25s ease;
     }
-    .search-input:focus { border-color: var(--accent); }
-    .chip {
-      padding: 0.5rem 0.9rem; border-radius: 999px; border: 1px solid var(--border);
-      background: var(--surface); color: var(--muted); font-size: 0.8rem; font-weight: 600; cursor: pointer;
-    }
-    .chip.active, .chip:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .seg-btn.active { color: #052e16; }
 
-    .video-box { position: relative; width: 100%; aspect-ratio: 16 / 9; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #000; margin-bottom: 1.2rem; }
+    /* Panels */
+    .panel { display: none; animation: panelIn 0.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .panel.active { display: block; }
+    @keyframes panelIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Sub-Navigation inside Legal Library */
+    .sub-tabs { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1.5rem; }
+    .sub-btn {
+      padding: 0.55rem 1.05rem; border-radius: 999px; border: 1px solid var(--border);
+      background: var(--surface); color: var(--muted); font-size: 0.84rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s ease;
+    }
+    .sub-btn.active, .sub-btn:hover { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .sub-panel { display: none; animation: panelIn 0.3s ease; }
+    .sub-panel.active { display: block; }
+
+    /* Search & Filter Bar */
+    .controls { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-bottom: 1.3rem; }
+    .search-box {
+      flex: 1; min-width: 220px; padding: 0.7rem 1rem; border-radius: 12px;
+      border: 1px solid var(--border); background: var(--surface); color: var(--text);
+      font-family: inherit; outline: none;
+    }
+    .search-box:focus { border-color: var(--accent); }
+
+    /* Cards with Spotlight Glow */
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(295px, 1fr)); gap: 1.15rem; }
+    .card {
+      position: relative; background: var(--surface); border: 1px solid var(--border);
+      border-radius: 20px; padding: 1.75rem; backdrop-filter: blur(12px);
+      transition: transform 0.3s cubic-bezier(0.22,1,0.36,1), border-color 0.3s ease;
+      overflow: hidden;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(420px circle at var(--x, 50%) var(--y, 50%), var(--glow), transparent 45%);
+      opacity: 0; transition: opacity 0.3s ease; pointer-events: none;
+    }
+    .card:hover::before { opacity: 1; }
+    .card:hover { transform: translateY(-4px); border-color: var(--border-hover); }
+    .card.clickable { cursor: pointer; }
+    .card h3 { font-size: 1.55rem; margin-bottom: 0.45rem; }
+    .card p { color: var(--muted); font-size: 0.9rem; }
+    .card-link { display: inline-block; margin-top: 0.9rem; font-size: 0.82rem; font-weight: 600; color: var(--accent); text-decoration: none; }
+
+    /* Video */
+    .video-box {
+      position: relative; width: 100%; aspect-ratio: 16/9; border-radius: 16px;
+      overflow: hidden; border: 1px solid var(--border); background: #000; margin-bottom: 1.2rem;
+    }
     .video-box iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 
-    .modal-backdrop {
-      position: fixed; inset: 0; background: rgba(0,0,0,0.75); backdrop-filter: blur(8px);
-      display: none; align-items: center; justify-content: center; z-index: 1000; padding: 1.2rem;
+    /* Reader Modal */
+    .modal-bg {
+      position: fixed; inset: 0; background: rgba(0,0,0,0.72); backdrop-filter: blur(10px);
+      display: none; align-items: center; justify-content: center; z-index: 600; padding: 1.2rem;
     }
-    .modal-backdrop.open { display: flex; }
-    .modal-content {
-      background: var(--surface); border: 1px solid var(--border); border-radius: 20px;
-      max-width: 720px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative;
+    .modal-bg.open { display: flex; }
+    .modal-box {
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 22px;
+      max-width: 700px; width: 100%; max-height: 85vh; overflow-y: auto; padding: 2rem; position: relative;
+      animation: panelIn 0.25s ease;
     }
     .modal-close {
-      position: absolute; top: 1rem; right: 1rem; background: var(--surface-hover);
-      border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px; border-radius: 50%; cursor: pointer; font-size: 1.1rem;
+      position: absolute; top: 1rem; right: 1rem; background: var(--surface);
+      border: 1px solid var(--border); color: var(--text); width: 34px; height: 34px;
+      border-radius: 50%; cursor: pointer; font-size: 1.1rem;
     }
     .modal-pre {
-      background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 1.2rem;
-      color: var(--text); font-size: 0.9rem; white-space: pre-wrap; font-family: inherit; margin-bottom: 1.25rem;
+      background: var(--bg); border: 1px solid var(--border); border-radius: 12px;
+      padding: 1.2rem; font-size: 0.9rem; white-space: pre-wrap; margin: 1rem 0 1.25rem;
     }
 
     #toast {
       position: fixed; bottom: 24px; right: 24px; background: var(--accent); color: #052e16;
-      padding: 0.75rem 1.25rem; border-radius: 12px; font-weight: 600; font-size: 0.88rem;
-      transform: translateY(100px); opacity: 0; transition: all 0.3s ease; z-index: 2000;
+      padding: 0.7rem 1.2rem; border-radius: 12px; font-weight: 600; font-size: 0.86rem;
+      transform: translateY(90px); opacity: 0; transition: all 0.3s ease; z-index: 700;
     }
     #toast.show { transform: translateY(0); opacity: 1; }
 
-    footer { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); text-align: center; color: var(--muted); font-size: 0.82rem; }
-    @media (max-width: 850px) { .bento-hero { grid-template-columns: 1fr; } .stats-strip { grid-template-columns: repeat(2, 1fr); } }
+    footer {
+      margin-top: 4.5rem; padding-top: 2rem; border-top: 1px solid var(--border);
+      text-align: center; color: var(--muted); font-size: 0.82rem;
+    }
+    @media (max-width: 820px) {
+      .hero { grid-template-columns: 1fr; gap: 2rem; }
+      .portrait-frame { max-width: 280px; margin: 0 auto; }
+      .seg-btn { font-size: 0.78rem; padding: 0.7rem 0.25rem; }
+    }
   </style>
 </head>
 <body>
+  <div class="aurora"></div>
+  <canvas id="motion-canvas"></canvas>
 
+  <!-- Minimal Floating Navbar -->
   <header>
     <a href="#" class="brand"><span class="brand-dot"></span> Adv. Arshad Salim Modak</a>
-    <div class="header-actions">
-      <button class="icon-btn" onclick="copyText('adv.arshadsmodak@gmail.com', 'Email copied!')">Copy Email</button>
-      <button class="icon-btn" id="theme-btn" onclick="toggleTheme()">☀ Light</button>
+    <div class="nav-actions">
+      <button class="pill-btn" id="theme-btn" onclick="toggleTheme()">☀ Light</button>
+      <button class="pill-btn accent" onclick="toggleMenu(true)">☰ Menu</button>
     </div>
   </header>
 
+  <!-- Interactive Full-Screen Menu -->
+  <div class="menu-overlay" id="menu-overlay">
+    <button class="menu-close" onclick="toggleMenu(false)">×</button>
+    <ul class="menu-list">
+      <li><button onclick="jumpTo('practice')">Legal Practice</button></li>
+      <li><button onclick="jumpTo('library', 'acts')">Bare Acts (Multi-Language PDFs)</button></li>
+      <li><button onclick="jumpTo('library', 'drafts')">Free Legal Drafts</button></li>
+      <li><button onclick="jumpTo('library', 'judgments')">Daily Judgments</button></li>
+      <li><button onclick="jumpTo('library', 'students')">Law Students Hub</button></li>
+      <li><button onclick="jumpTo('creative')">Creative Studio & Music</button></li>
+      <li><button onclick="jumpTo('contact')">Contact & Chambers</button></li>
+    </ul>
+  </div>
+
   <main>
-    <section class="bento-hero">
-      <div class="bento-card">
-        <div class="status-pill">● Bar Council of Maharashtra & Goa · Mumbai & Chiplun</div>
-        <h1 class="serif hero-title">Law with <em>clarity</em>,<br>knowledge for <em>all</em>.</h1>
-        <p class="hero-desc">
-          Enrolled Advocate (AIBE-XXI), LL.M. Business Law candidate (University of Mumbai), and Aspire Leaders Program alumnus — combining courtroom practice with free Acts, legal drafts, daily judgments, student notes, poetry, and music.
-        </p>
+    <!-- Clean Split Hero -->
+    <section class="hero">
+      <div>
+        <span class="tag">● Bar Council of Maharashtra & Goa · Mumbai & Chiplun</span>
+        <h1 class="serif">Law with <em>clarity</em>,<br>knowledge for <em>all</em>.</h1>
+        <p>Enrolled Advocate (AIBE-XXI), LL.M. Business Law candidate (University of Mumbai), and Aspire Leaders Program alumnus — bridging courtroom practice, free legal education, poetry, and original music.</p>
         <div class="btn-row">
-          <button class="btn btn-primary" onclick="switchWorkspace('acts')">📜 Bare Acts (PDFs)</button>
-          <button class="btn btn-ghost" onclick="switchWorkspace('drafts')">📝 Free Legal Drafts</button>
-          <button class="btn btn-ghost" onclick="switchWorkspace('judgments')">⚖️ Daily Judgments</button>
-          <button class="btn btn-ghost" onclick="switchWorkspace('students')">🎓 Student Notes</button>
+          <button class="btn btn-primary magnetic" onclick="jumpTo('library', 'acts')">Explore Free Legal Hub</button>
+          <button class="btn btn-ghost magnetic" onclick="jumpTo('creative')">Watch Music & Poetry</button>
         </div>
       </div>
 
-      <div class="bento-card portrait-card">
+      <div class="portrait-frame">
         <img src="profile.jpg" alt="Adv. Arshad Salim Modak" />
-        <div class="portrait-overlay">
+        <div class="portrait-caption">
           <strong>Adv. Arshad Salim Modak</strong><br>
-          <small>B.L.S. LL.B. · LL.M. (Pursuing) · 7 Languages</small>
+          <small style="color:#cbd5e1;">B.L.S. LL.B. · LL.M. (Pursuing) · 50+ Credentials</small>
         </div>
       </div>
     </section>
 
-    <div class="stats-strip">
-      <div class="stat-pill"><strong>50+</strong><span>Verified Credentials</span></div>
-      <div class="stat-pill"><strong>AIBE-XXI</strong><span>Bar Qualified</span></div>
-      <div class="stat-pill"><strong>100% Free</strong><span>Acts, Drafts & Notes</span></div>
-      <div class="stat-pill"><strong>2 Offices</strong><span>Mumbai & Chiplun</span></div>
-    </div>
+    <!-- 4-Pillar Sliding Segmented Menu -->
+    <nav class="seg-nav-wrap" id="seg-nav">
+      <div class="seg-glider" id="seg-glider"></div>
+      <button class="seg-btn active" data-tab="practice" onclick="switchTab('practice', this)">⚖️ Practice</button>
+      <button class="seg-btn" data-tab="library" onclick="switchTab('library', this)">📚 Legal Library</button>
+      <button class="seg-btn" data-tab="creative" onclick="switchTab('creative', this)">🎵 Creative</button>
+      <button class="seg-btn" data-tab="contact" onclick="switchTab('contact', this)">📍 Contact</button>
+    </nav>
 
-    <div class="workspace-nav" id="workspace">
-      <button class="ws-tab active" data-target="practice" onclick="switchWorkspace('practice')">⚖️ Practice</button>
-      <button class="ws-tab" data-target="acts" onclick="switchWorkspace('acts')">📜 Central & State Acts</button>
-      <button class="ws-tab" data-target="drafts" onclick="switchWorkspace('drafts')">📝 Legal Drafts</button>
-      <button class="ws-tab" data-target="judgments" onclick="switchWorkspace('judgments')">📰 Daily Judgments</button>
-      <button class="ws-tab" data-target="students" onclick="switchWorkspace('students')">🎓 Law Students Hub</button>
-      <button class="ws-tab" data-target="creative" onclick="switchWorkspace('creative')">🎵 Creative Studio</button>
-      <button class="ws-tab" data-target="contact" onclick="switchWorkspace('contact')">📍 Contact</button>
-    </div>
+    <!-- TAB 1: PRACTICE -->
+    <section id="tab-practice" class="panel active">
+      <div class="grid" id="practice-grid"></div>
+    </section>
 
-    <!-- 1. PRACTICE -->
-    <div id="panel-practice" class="ws-panel active">
-      <div class="grid-3" id="practice-grid"></div>
-    </div>
-
-    <!-- 2. CENTRAL & STATE ACTS -->
-    <div id="panel-acts" class="ws-panel">
-      <div class="controls-bar">
-        <input type="text" id="acts-search" class="search-input" placeholder="Search Central or Maharashtra State Acts (e.g., BNS, DPDP, Contract, Rent)..." oninput="renderActs()" />
-        <button class="chip active" onclick="setFilter('acts','all',this)">All Acts</button>
-        <button class="chip" onclick="setFilter('acts','central-criminal',this)">Criminal (BNS/BNSS/BSA)</button>
-        <button class="chip" onclick="setFilter('acts','central-civil',this)">Civil & Commercial</button>
-        <button class="chip" onclick="setFilter('acts','central-tech',this)">Consumer, IP & Tech</button>
-        <button class="chip" onclick="setFilter('acts','state-mh',this)">Maharashtra State Acts</button>
+    <!-- TAB 2: FREE LEGAL LIBRARY (Organized Sub-Tabs) -->
+    <section id="tab-library" class="panel">
+      <div class="sub-tabs">
+        <button class="sub-btn active" data-sub="acts" onclick="switchSub('acts', this)">📜 Central & State Acts</button>
+        <button class="sub-btn" data-sub="drafts" onclick="switchSub('drafts', this)">📝 Legal Drafts</button>
+        <button class="sub-btn" data-sub="judgments" onclick="switchSub('judgments', this)">📰 Daily Judgments</button>
+        <button class="sub-btn" data-sub="students" onclick="switchSub('students', this)">🎓 Student Notes</button>
       </div>
-      <div class="grid-3" id="acts-grid"></div>
-    </div>
 
-    <!-- 3. LEGAL DRAFTS -->
-    <div id="panel-drafts" class="ws-panel">
-      <div class="controls-bar">
-        <input type="text" id="drafts-search" class="search-input" placeholder="Search free drafts (e.g., Consumer Notice, Affidavit, RTI, NDA)..." oninput="renderDrafts()" />
-        <button class="chip active" onclick="setFilter('drafts','all',this)">All Drafts</button>
-        <button class="chip" onclick="setFilter('drafts','notices',this)">Notices & Consumer</button>
-        <button class="chip" onclick="setFilter('drafts','court',this)">Affidavits & Court</button>
-        <button class="chip" onclick="setFilter('drafts','corporate',this)">Agreements & RTI</button>
-      </div>
-      <div class="grid-3" id="drafts-grid"></div>
-    </div>
-
-    <!-- 4. DAILY JUDGMENTS -->
-    <div id="panel-judgments" class="ws-panel">
-      <div class="bento-card" style="margin-bottom: 1.25rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
-        <div>
-          <span class="status-pill" style="margin-bottom: 0.4rem;">● Auto-Updating Daily Feed</span>
-          <h3 class="serif" style="font-size: 1.9rem;">Latest Supreme Court & High Court Updates</h3>
-          <p style="color: var(--muted); font-size: 0.9rem;">Live legal updates refreshed automatically, plus direct access to official court judgment repositories.</p>
+      <!-- Sub: Acts -->
+      <div id="sub-acts" class="sub-panel active">
+        <div class="controls">
+          <input type="text" id="acts-q" class="search-box" placeholder="Search Acts (BNS, Constitution, DPDP, Maharashtra Rent)..." oninput="renderActs()" />
+          <button class="sub-btn active" onclick="setCat('acts','all',this)">All</button>
+          <button class="sub-btn" onclick="setCat('acts','criminal',this)">Criminal</button>
+          <button class="sub-btn" onclick="setCat('acts','civil',this)">Civil & Commercial</button>
+          <button class="sub-btn" onclick="setCat('acts','tech',this)">Consumer & Tech</button>
+          <button class="sub-btn" onclick="setCat('acts','mh',this)">Maharashtra Acts</button>
         </div>
-        <div class="btn-row">
-          <a href="https://digiscr.sci.gov.in/" target="_blank" class="btn btn-primary">Official Supreme Court e-SCR ↗</a>
-          <a href="https://bombayhighcourt.nic.in/ordqry.php" target="_blank" class="btn btn-ghost">Bombay HC Judgments ↗</a>
+        <div class="grid" id="acts-grid"></div>
+      </div>
+
+      <!-- Sub: Drafts -->
+      <div id="sub-drafts" class="sub-panel">
+        <div class="controls">
+          <input type="text" id="drafts-q" class="search-box" placeholder="Search free drafts (Consumer Notice, Affidavit, RTI, NDA)..." oninput="renderDrafts()" />
         </div>
+        <div class="grid" id="drafts-grid"></div>
       </div>
-      <div class="grid-2" id="judgments-grid">
-        <p style="color: var(--muted);">Loading latest daily legal updates...</p>
-      </div>
-    </div>
 
-    <!-- 5. LAW STUDENTS HUB -->
-    <div id="panel-students" class="ws-panel">
-      <div class="controls-bar">
-        <input type="text" id="students-search" class="search-input" placeholder="Search free LL.B. / LL.M. / AIBE notes..." oninput="renderStudents()" />
-        <button class="chip active" onclick="setFilter('students','all',this)">All Subjects</button>
-        <button class="chip" onclick="setFilter('students','core',this)">Core LL.B.</button>
-        <button class="chip" onclick="setFilter('students','llm',this)">LL.M. & Business</button>
-        <button class="chip" onclick="setFilter('students','aibe',this)">AIBE & Exams</button>
+      <!-- Sub: Daily Judgments -->
+      <div id="sub-judgments" class="sub-panel">
+        <div class="card" style="margin-bottom: 1.2rem; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 1rem;">
+          <div>
+            <span class="tag" style="margin-bottom: 0.4rem;">● Auto-Updating Daily Feed</span>
+            <h3 class="serif" style="font-size: 1.8rem;">Latest Supreme Court & High Court Updates</h3>
+          </div>
+          <div class="btn-row">
+            <a href="https://digiscr.sci.gov.in/" target="_blank" class="btn btn-primary">Supreme Court e-SCR ↗</a>
+            <a href="https://bombayhighcourt.nic.in/ordqry.php" target="_blank" class="btn btn-ghost">Bombay HC ↗</a>
+          </div>
+        </div>
+        <div class="grid" id="judgments-grid"><p style="color:var(--muted);">Loading daily updates...</p></div>
       </div>
-      <div class="grid-3" id="students-grid"></div>
-    </div>
 
-    <!-- 6. CREATIVE STUDIO (YOUTUBE FIXED) -->
-    <div id="panel-creative" class="ws-panel">
-      <div class="bento-card" style="margin-bottom: 1.25rem;">
+      <!-- Sub: Student Notes -->
+      <div id="sub-students" class="sub-panel">
+        <div class="controls">
+          <input type="text" id="students-q" class="search-box" placeholder="Search LL.B., LL.M., and AIBE notes..." oninput="renderStudents()" />
+        </div>
+        <div class="grid" id="students-grid"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: CREATIVE STUDIO -->
+    <section id="tab-creative" class="panel">
+      <div class="card" style="margin-bottom: 1.2rem;">
         <div class="video-box">
-          <iframe src="https://www.youtube.com/embed/dXqm9Rben3Y?rel=0" title="Gulaab - Arshad Modak (Official Audio)" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          <iframe src="https://www.youtube.com/embed/dXqm9Rben3Y?rel=0" title="Gulaab - Arshad Modak" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
         </div>
-        <h3 class="serif" style="font-size: 2rem; margin-bottom: 0.4rem;">Gulaab — Arshad Modak (Official Audio)</h3>
-        <p style="color: var(--muted); margin-bottom: 1.1rem;">
-          Original multilingual music, poetry, and lyric videos including <em>"Gulaab"</em>, <em>"Will You Hold On To Me"</em>, <em>"Aasmaan Ka Pancchhi"</em>, and <em>"Turat Mila Du Tohe"</em>.
-        </p>
-        <a href="https://youtube.com/@arshadmodak" target="_blank" class="btn btn-primary">Subscribe on YouTube (@arshadmodak) ↗</a>
-      </div>
-
-      <div class="grid-3">
-        <div class="bento-card">
-          <h3 class="serif" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Substack Essays & Fables</h3>
-          <p style="color: var(--muted); margin-bottom: 1rem;">Reflective writing on autonomy, resilience, gratitude, and relationships.</p>
-          <a href="https://substack.com" target="_blank" class="btn btn-ghost">Read on Substack ↗</a>
-        </div>
-        <div class="bento-card">
-          <h3 class="serif" style="font-size: 1.65rem; margin-bottom: 0.4rem;">Instagram Visual Poetry</h3>
-          <p style="color: var(--muted); margin-bottom: 1rem;">Shayari, Konkan travel stories, and behind-the-scenes reels.</p>
-          <a href="https://instagram.com/codered_arshadop" target="_blank" class="btn btn-ghost">@codered_arshadop ↗</a>
-        </div>
-        <div class="bento-card">
-          <h3 class="serif" style="font-size: 1.65rem; margin-bottom: 0.4rem;">X (Twitter)</h3>
-          <p style="color: var(--muted); margin-bottom: 1rem;">Quick commentary on Indian law, AI governance, and everyday philosophy.</p>
-          <a href="https://x.com/ModakArshad" target="_blank" class="btn btn-ghost">@ModakArshad ↗</a>
+        <h3 class="serif" style="font-size: 1.9rem;">Gulaab — Arshad Modak (Official Audio)</h3>
+        <p style="margin-bottom: 1rem;">Original multilingual music, poetry, and lyric videos on YouTube.</p>
+        <div class="btn-row">
+          <a href="https://youtube.com/@arshadmodak" target="_blank" class="btn btn-primary">YouTube (@arshadmodak) ↗</a>
+          <a href="https://substack.com" target="_blank" class="btn btn-ghost">Substack Essays ↗</a>
+          <a href="https://instagram.com/codered_arshadop" target="_blank" class="btn btn-ghost">Instagram ↗</a>
+          <a href="https://x.com/ModakArshad" target="_blank" class="btn btn-ghost">X (@ModakArshad) ↗</a>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- 7. CONTACT (MOBILE NUMBER REMOVED) -->
-    <div id="panel-contact" class="ws-panel">
-      <div class="grid-3">
-        <div class="bento-card">
-          <h3 class="serif" style="font-size: 1.75rem; margin-bottom: 0.5rem;">Mumbai & Chiplun Chambers</h3>
-          <p style="color: var(--muted); margin-bottom: 0.8rem;">Bombay High Court, Mumbai Courts & Tribunals, Ratnagiri, Chiplun, and Goa.</p>
-          <p><strong>Timings:</strong> 10:00 AM – 6:00 PM (IST)</p>
+    <!-- TAB 4: CONTACT (No Phone Number) -->
+    <section id="tab-contact" class="panel">
+      <div class="grid">
+        <div class="card">
+          <span class="tag">Chambers</span>
+          <h3 class="serif">Mumbai & Chiplun</h3>
+          <p>Bombay High Court, Mumbai Courts & Tribunals, Ratnagiri, Chiplun, and Goa.<br><br><strong>Timings:</strong> 10:00 AM – 6:00 PM (IST)</p>
         </div>
-        <div class="bento-card">
-          <h3 class="serif" style="font-size: 1.75rem; margin-bottom: 0.5rem;">Direct Contact</h3>
-          <p style="color: var(--muted); margin-bottom: 1rem;">adv.arshadsmodak@gmail.com</p>
+        <div class="card">
+          <span class="tag">Direct Email</span>
+          <h3 class="serif">Get in Touch</h3>
+          <p style="margin-bottom: 1rem;">adv.arshadsmodak@gmail.com</p>
           <div class="btn-row">
             <button class="btn btn-primary" onclick="copyText('adv.arshadsmodak@gmail.com', 'Email copied!')">Copy Email</button>
-          </div>
-        </div>
-        <div class="bento-card">
-          <h3 class="serif" style="font-size: 1.75rem; margin-bottom: 0.5rem;">Profiles</h3>
-          <div class="btn-row" style="margin-top: 0.7rem;">
-            <a href="https://linkedin.com/in/arshad-modak" target="_blank" class="btn btn-ghost">LinkedIn</a>
-            <a href="https://youtube.com/@arshadmodak" target="_blank" class="btn btn-ghost">YouTube</a>
-            <a href="https://instagram.com/codered_arshadop" target="_blank" class="btn btn-ghost">Instagram</a>
-            <a href="https://x.com/ModakArshad" target="_blank" class="btn btn-ghost">X</a>
+            <a href="https://linkedin.com/in/arshad-modak" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
           </div>
         </div>
       </div>
-    </div>
+    </section>
 
     <footer>
-      <p><em>Disclaimer:</em> In accordance with Bar Council of India rules, this website is strictly for informational and educational purposes and does not constitute advertisement, solicitation, or legal advice.</p>
-      <p style="margin-top: 0.5rem;">© 2026 Adv. Arshad Salim Modak · Mumbai & Chiplun, Maharashtra, India.</p>
+      <p><em>Disclaimer:</em> Per Bar Council of India rules, this site is strictly for informational and educational purposes and does not constitute advertisement, solicitation, or legal advice.</p>
+      <p style="margin-top: 0.4rem;">© 2026 Adv. Arshad Salim Modak · Mumbai & Chiplun, India.</p>
     </footer>
   </main>
 
-  <div class="modal-backdrop" id="modal" onclick="if(event.target===this) closeModal()">
-    <div class="modal-content">
+  <!-- Reader / Draft / Notes Modal -->
+  <div class="modal-bg" id="modal" onclick="if(event.target===this) closeModal()">
+    <div class="modal-box">
       <button class="modal-close" onclick="closeModal()">×</button>
-      <span id="modal-tag" class="status-pill" style="margin-bottom: 0.6rem;"></span>
-      <h2 id="modal-title" class="serif" style="font-size: 2rem; margin-bottom: 0.8rem;"></h2>
-      <div id="modal-body" class="modal-pre"></div>
+      <span id="m-tag" class="tag"></span>
+      <h2 id="m-title" class="serif" style="font-size: 2rem;"></h2>
+      <div id="m-body" class="modal-pre"></div>
       <div class="btn-row">
-        <button class="btn btn-primary" onclick="copyModalContent()">📋 Copy Text</button>
-        <button class="btn btn-ghost" onclick="downloadModalDoc()">⬇ Download (.doc)</button>
-        <button class="btn btn-ghost" onclick="closeModal()">Close</button>
+        <button class="btn btn-primary" onclick="copyText(modalText, 'Copied!')">📋 Copy</button>
+        <button class="btn btn-ghost" onclick="downloadDoc()">⬇ Download (.doc)</button>
       </div>
     </div>
   </div>
@@ -348,187 +455,214 @@
   <div id="toast">Done!</div>
 
   <script>
-    const filters = { acts: 'all', drafts: 'all', students: 'all' };
-    let currentModalTitle = '', currentModalText = '';
+    let actCat = 'all', modalTitle = '', modalText = '';
+
+    // Helper: Official Government PDF Search in Selected Language
+    const govPdf = (act, lang) => `https://www.google.com/search?q=${encodeURIComponent(act + ' ' + lang + ' filetype:pdf site:gov.in OR site:nic.in')}`;
 
     const PRACTICE = [
-      { title: "Civil & Criminal Litigation", tag: "Litigation", short: "Pleadings, legal notices, affidavits, prayer clauses, and courtroom appearances.", full: "Comprehensive representation before the Bombay High Court, City Civil & Sessions Court, and district courts in Ratnagiri & Chiplun." },
-      { title: "Consumer Protection", tag: "Consumer Law", short: "Representing consumers before forums and regulators via negotiation, mediation, or litigation.", full: "Pre-litigation notices, mediation, and representation before District & State Consumer Commissions under the Consumer Protection Act, 2019." },
-      { title: "DPDP Act & AI Governance", tag: "Legal Tech", short: "Data protection compliance, breach disputes, ISO 42001 AI management, and Lean Six Sigma AI.", full: "Advising founders and teams on India's DPDP Act, 2023, verifiable consent flows, data breach response, and ISO/IEC 42001 AI governance." },
-      { title: "Arbitration & ADR", tag: "Dispute Resolution", short: "Arbitration, mediation, and negotiation as practical alternatives to prolonged litigation.", full: "Resolution-first advocacy designed to save time and costs through structured negotiation, commercial mediation, and arbitration." },
-      { title: "Corporate, Contracts & IBC", tag: "Business Law", short: "Contract drafting, startup advisory, labour compliance, and insolvency matters.", full: "Drafting commercial agreements, founder contracts, workplace compliance policies, and IBC advisory." },
-      { title: "Intellectual Property", tag: "IP & WIPO PCT", short: "IP protection, unauthorized content disputes, and WIPO PCT awareness.", full: "Copyright/trademark notices, takedown assistance for unauthorized online usage, and WIPO PCT guidance." }
+      { tag: "Litigation", title: "Civil & Criminal Litigation", short: "Pleadings, legal notices, affidavits, prayer clauses, and appearances.", full: "Representation before the Bombay High Court, City Civil & Sessions Court, and district courts in Ratnagiri & Chiplun." },
+      { tag: "Consumer Law", title: "Consumer Protection", short: "Pre-litigation notices, mediation, and Consumer Commission representation.", full: "Representing consumers against service providers and corporations under the Consumer Protection Act, 2019." },
+      { tag: "Legal Tech", title: "DPDP Act & AI Governance", short: "Data privacy compliance, breach disputes, and ISO 42001 AI governance.", full: "Advising founders and organizations on India's DPDP Act, 2023, verifiable consent flows, and responsible AI governance." },
+      { tag: "ADR", title: "Arbitration & Mediation", short: "Resolution-first alternatives to prolonged courtroom disputes.", full: "Structured negotiation, commercial mediation, and domestic arbitration proceedings." },
+      { tag: "Business Law", title: "Corporate, Contracts & IBC", short: "Contract drafting, startup advisory, labour compliance, and IBC.", full: "Drafting commercial agreements, founder contracts, and workplace compliance policies." },
+      { tag: "IP & WIPO", title: "Intellectual Property", short: "IP protection, unauthorized content takedowns, and WIPO PCT.", full: "Protecting creators and innovators through IP notices, takedowns, and WIPO PCT guidance." }
     ];
 
     const ACTS = [
-      { cat: "central-criminal", type: "Central Act · 2023", title: "Bharatiya Nyaya Sanhita (BNS), 2023", desc: "Replaces the Indian Penal Code, 1860 as India's primary substantive criminal law.", url: "https://www.indiacode.nic.in/handle/123456789/20062" },
-      { cat: "central-criminal", type: "Central Act · 2023", title: "Bharatiya Nagarik Suraksha Sanhita (BNSS), 2023", desc: "Replaces CrPC, 1973; governs criminal procedure, Zero FIR, e-trials, and bail.", url: "https://www.indiacode.nic.in/handle/123456789/20099" },
-      { cat: "central-criminal", type: "Central Act · 2023", title: "Bharatiya Sakshya Adhiniyam (BSA), 2023", desc: "Replaces Indian Evidence Act, 1872; expands primary electronic & digital evidence.", url: "https://www.indiacode.nic.in/handle/123456789/20063" },
-      { cat: "central-civil", type: "Central Act · Constitutional", title: "Constitution of India (Official Updated PDF)", desc: "Supreme law of India — Fundamental Rights, Writs, Directive Principles, and Federal structure.", url: "https://legislative.gov.in/constitution-of-india/" },
-      { cat: "central-civil", type: "Central Act · 1872", title: "Indian Contract Act, 1872", desc: "Governs formation, performance, indemnity, guarantee, bailment, and breach of contracts.", url: "https://www.indiacode.nic.in/handle/123456789/2187" },
-      { cat: "central-civil", type: "Central Act · 1908", title: "Code of Civil Procedure (CPC), 1908", desc: "Procedural framework for civil suits, injunctions, execution, and appeals.", url: "https://www.indiacode.nic.in/handle/123456789/2191" },
-      { cat: "central-civil", type: "Central Act · 1996", title: "Arbitration and Conciliation Act, 1996", desc: "Domestic and international commercial arbitration and enforcement of arbitral awards.", url: "https://www.indiacode.nic.in/handle/123456789/1978" },
-      { cat: "central-civil", type: "Central Act · 2016", title: "Insolvency and Bankruptcy Code (IBC), 2016", desc: "Consolidated framework for corporate insolvency resolution and liquidation.", url: "https://www.indiacode.nic.in/handle/123456789/2154" },
-      { cat: "central-tech", type: "Central Act · 2023", title: "Digital Personal Data Protection (DPDP) Act, 2023", desc: "India's data privacy law covering consent, Data Fiduciaries, and Section 9 children's data.", url: "https://www.meity.gov.in/writereaddata/files/Digital%20Personal%20Data%20Protection%20Act%202023.pdf" },
-      { cat: "central-tech", type: "Central Act · 2019", title: "Consumer Protection Act, 2019", desc: "Consumer rights, e-commerce liability, CCPA, and District/State/National Commissions.", url: "https://www.indiacode.nic.in/handle/123456789/15256" },
-      { cat: "central-tech", type: "Central Act · 2000", title: "Information Technology Act, 2000", desc: "Cybercrimes, intermediary liability, electronic signatures, and e-commerce.", url: "https://www.indiacode.nic.in/handle/123456789/1999" },
-      { cat: "state-mh", type: "Maharashtra State Act · 1999", title: "Maharashtra Rent Control Act, 1999", desc: "Regulates leave & license, tenancy rights, and eviction across Maharashtra.", url: "https://www.indiacode.nic.in/handle/123456789/16176" },
-      { cat: "state-mh", type: "Maharashtra State Act · 1960", title: "Maharashtra Co-operative Societies Act, 1960", desc: "Governs housing societies, redevelopment, conveyances, and member disputes.", url: "https://www.indiacode.nic.in/handle/123456789/16221" },
-      { cat: "state-mh", type: "Maharashtra State Act · 1958", title: "Maharashtra Stamp Act, 1958", desc: "Stamp duty schedules, adjudication, and penalties on instruments in Maharashtra.", url: "https://www.indiacode.nic.in/handle/123456789/16195" },
-      { cat: "state-mh", type: "Maharashtra State Act · 1966", title: "Maharashtra Land Revenue Code, 1966", desc: "7/12 extracts, land revenue, mutations, and revenue court procedures.", url: "https://www.indiacode.nic.in/handle/123456789/16152" }
+      { cat: "civil", type: "Constitutional", title: "Constitution of India", desc: "Fundamental Rights, Writs, Directive Principles & Federal structure.", pdfs: { en: "https://www.legislative.gov.in/documents/constitution-of-india/constitution-of-india-AjN2EjMtQWa?pageTitle=Constitution-of-India", hi: "https://www.legislative.gov.in/static/uploads/2025/07/c9fe9c9b6840524844316f74bb1c556c.pdf", mr: "https://www.legislative.gov.in/static/uploads/2025/08/c78ce4e13be9942f8011d79b6044b875.pdf", ur: govPdf("Constitution of India", "Urdu") } },
+      { cat: "criminal", type: "Central · 2023", title: "Bharatiya Nyaya Sanhita (BNS)", desc: "Replaces IPC, 1860 as India's primary substantive criminal law.", pdfs: { en: govPdf("Bharatiya Nyaya Sanhita 2023", "English"), hi: govPdf("Bharatiya Nyaya Sanhita 2023", "Hindi"), mr: govPdf("Bharatiya Nyaya Sanhita 2023", "Marathi"), ur: govPdf("Bharatiya Nyaya Sanhita 2023", "Urdu") } },
+      { cat: "criminal", type: "Central · 2023", title: "Bharatiya Nagarik Suraksha Sanhita (BNSS)", desc: "Replaces CrPC, 1973; Zero FIR, e-trials, and bail procedure.", pdfs: { en: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023", "English"), hi: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023", "Hindi"), mr: govPdf("Bharatiya Nagarik Suraksha Sanhita 2023", "Marathi") } },
+      { cat: "criminal", type: "Central · 2023", title: "Bharatiya Sakshya Adhiniyam (BSA)", desc: "Replaces Indian Evidence Act; primary electronic & digital evidence.", pdfs: { en: govPdf("Bharatiya Sakshya Adhiniyam 2023", "English"), hi: govPdf("Bharatiya Sakshya Adhiniyam 2023", "Hindi"), mr: govPdf("Bharatiya Sakshya Adhiniyam 2023", "Marathi") } },
+      { cat: "civil", type: "Central · 1872", title: "Indian Contract Act, 1872", desc: "Formation, performance, indemnity, guarantee, and breach of contracts.", pdfs: { en: govPdf("Indian Contract Act 1872", "English"), hi: govPdf("Indian Contract Act 1872", "Hindi"), mr: govPdf("Indian Contract Act 1872", "Marathi") } },
+      { cat: "civil", type: "Central · 1908", title: "Code of Civil Procedure (CPC)", desc: "Civil suits, injunctions, execution, and appellate procedure.", pdfs: { en: govPdf("Code of Civil Procedure 1908", "English"), hi: govPdf("Code of Civil Procedure 1908", "Hindi"), mr: govPdf("Code of Civil Procedure 1908", "Marathi") } },
+      { cat: "tech", type: "Central · 2023", title: "DPDP Act, 2023", desc: "India's Digital Personal Data Protection & consent framework.", pdfs: { en: "https://www.meity.gov.in/writereaddata/files/Digital%20Personal%20Data%20Protection%20Act%202023.pdf", hi: govPdf("Digital Personal Data Protection Act 2023", "Hindi") } },
+      { cat: "tech", type: "Central · 2019", title: "Consumer Protection Act, 2019", desc: "Consumer rights, e-commerce liability, and Consumer Commissions.", pdfs: { en: govPdf("Consumer Protection Act 2019", "English"), hi: govPdf("Consumer Protection Act 2019", "Hindi"), mr: govPdf("Consumer Protection Act 2019", "Marathi") } },
+      { cat: "mh", type: "Maharashtra · 1999", title: "Maharashtra Rent Control Act", desc: "Leave & license, tenancy rights, and eviction in Maharashtra.", pdfs: { en: govPdf("Maharashtra Rent Control Act 1999", "English"), mr: govPdf("Maharashtra Rent Control Act 1999", "Marathi") } },
+      { cat: "mh", type: "Maharashtra · 1960", title: "Maharashtra Co-op Societies Act", desc: "Housing societies, redevelopment, conveyance, and member disputes.", pdfs: { en: govPdf("Maharashtra Co-operative Societies Act 1960", "English"), mr: govPdf("Maharashtra Co-operative Societies Act 1960", "Marathi") } },
+      { cat: "mh", type: "Maharashtra · 1958", title: "Maharashtra Stamp Act", desc: "Stamp duty schedules, adjudication, and penalties on instruments.", pdfs: { en: govPdf("Maharashtra Stamp Act 1958", "English"), mr: govPdf("Maharashtra Stamp Act 1958", "Marathi") } }
     ];
 
     const DRAFTS = [
-      { cat: "notices", tag: "Consumer Law", title: "Legal Notice for Deficiency in Service (Consumer)", summary: "Ready-to-use 15-day pre-litigation notice under the Consumer Protection Act, 2019.", body: "LEGAL NOTICE\n\nDate: [DD/MM/YYYY]\nTo,\nThe Managing Director / Grievance Officer,\n[Company Name & Address]\n\nSubject: Legal Notice for Deficiency in Service and Unfair Trade Practice under the Consumer Protection Act, 2019.\n\nSir/Madam,\n1. Under instructions from my client [Client Name], residing at [Address], I hereby serve you with this Legal Notice.\n2. That on [Date], my client availed your service / purchased [Product/Service] vide Invoice No. [Number] for Rs. [Amount].\n3. That despite repeated complaints dated [Dates], you have failed to rectify the defect / refund the amount, amounting to clear deficiency in service.\n4. You are hereby called upon to refund Rs. [Amount] along with Rs. [Compensation] within 15 days of receipt of this notice, failing which my client shall initiate proceedings before the appropriate Consumer Disputes Redressal Commission at your risk and cost.\n\nSincerely,\n[Advocate Name]" },
-      { cat: "court", tag: "General Court Draft", title: "General Affidavit Format (India)", summary: "Standard sworn affidavit format for courts, universities, and government authorities.", body: "BEFORE THE [COURT / AUTHORITY NAME]\n\nAFFIDAVIT\n\nI, [Full Name], aged about [Age] years, Indian Inhabitant, residing at [Full Address], do hereby solemnly affirm and state on oath as under:\n\n1. That I am the [Applicant / Deponent] in the present matter and am well conversant with the facts.\n2. That [State Fact 1 clearly].\n3. That [State Fact 2 clearly].\n4. That whatever is stated hereinabove is true and correct to the best of my knowledge and belief.\n\nSolemnly affirmed at [City]\nThis [Day] day of [Month], [Year]\n\nDEPONENT\n\nVERIFICATION\nVerified at [City] on this [Day] day of [Month], [Year] that the contents of paragraphs 1 to 4 are true to my knowledge.\n\nDEPONENT" },
-      { cat: "corporate", tag: "Transparency", title: "RTI Application Format (Section 6, RTI Act 2005)", summary: "Structured Right to Information application for Central or Maharashtra Public Authorities.", body: "APPLICATION UNDER SECTION 6(1) OF THE RIGHT TO INFORMATION ACT, 2005\n\nTo,\nThe Public Information Officer (PIO),\n[Name of Department & Office Address]\n\n1. Name of Applicant: [Your Name]\n2. Address: [Your Address]\n3. Particulars of Information Required:\n   (a) [Specific Question 1 with relevant dates/file numbers]\n   (b) [Specific Question 2 — request certified copies if needed]\n4. Period to which information relates: [Year/Period]\n5. Fee Details: Rs. 10/- paid via [IPO / Court Fee Stamp / Online Receipt No.].\n\nI state that I am a citizen of India and the information sought does not fall within the exemptions under Section 8 of the RTI Act.\n\nDate: [DD/MM/YYYY]\nSignature of Applicant" },
-      { cat: "corporate", tag: "Startup & Business", title: "Mutual Non-Disclosure Agreement (NDA)", summary: "Clean confidentiality agreement for founders, freelancers, and business discussions.", body: "MUTUAL NON-DISCLOSURE AGREEMENT\n\nThis Agreement is entered into on [Date] between [Party A] and [Party B].\n\n1. PURPOSE: The parties wish to explore a business/professional relationship and may share Confidential Information.\n2. OBLIGATIONS: Each party agrees to keep Confidential Information strictly confidential and use it solely for the Purpose.\n3. EXCLUSIONS: Does not apply to information already in the public domain or required to be disclosed by law.\n4. TERM: Obligations shall survive for [2/3] years from the date of disclosure.\n5. GOVERNING LAW: Governed by the laws of India, with exclusive jurisdiction of courts at Mumbai.\n\nSigned by Party A: ______________   Signed by Party B: ______________" }
+      { tag: "Consumer Law", title: "Consumer Legal Notice (15 Days)", short: "Pre-litigation notice for deficiency in service under CPA 2019.", body: "LEGAL NOTICE\n\nDate: [DD/MM/YYYY]\nTo, The Managing Director / Grievance Officer, [Company Name & Address]\n\nSubject: Legal Notice for Deficiency in Service under Consumer Protection Act, 2019.\n\n1. Under instructions from my client [Name], residing at [Address], I serve this Legal Notice.\n2. On [Date], my client availed [Product/Service] vide Invoice [No.] for Rs. [Amount].\n3. Despite complaints dated [Dates], you failed to resolve the issue, amounting to deficiency in service.\n4. Refund Rs. [Amount] + Rs. [Compensation] within 15 days, failing which proceedings shall be initiated before the Consumer Commission.\n\nSincerely,\n[Advocate Name]" },
+      { tag: "Court Format", title: "General Sworn Affidavit", short: "Standard affidavit & verification format for courts and authorities.", body: "BEFORE THE [COURT / AUTHORITY]\n\nAFFIDAVIT\n\nI, [Full Name], aged [Age] years, residing at [Address], solemnly affirm on oath:\n1. That I am the [Applicant/Deponent] conversant with the facts.\n2. That [State Fact 1].\n3. That [State Fact 2].\n4. That the above statements are true to my knowledge and belief.\n\nSolemnly affirmed at [City] on [Date].\n\nDEPONENT" },
+      { tag: "RTI Act 2005", title: "RTI Application (Section 6)", short: "Structured Right to Information application for Central/State PIOs.", body: "APPLICATION UNDER SECTION 6(1), RTI ACT 2005\n\nTo, The Public Information Officer (PIO), [Department & Address]\n\n1. Applicant Name: [Name]\n2. Address: [Address]\n3. Information Requested:\n   (a) [Specific Question 1]\n   (b) [Specific Question 2]\n4. Fee: Rs. 10/- paid via [IPO / Online Receipt].\n\nDate: [DD/MM/YYYY] | Signature" },
+      { tag: "Business", title: "Mutual NDA (India)", short: "Clean confidentiality agreement for founders and collaborators.", body: "MUTUAL NON-DISCLOSURE AGREEMENT\n\nBetween [Party A] and [Party B] dated [Date].\n1. Confidential Information shared for [Purpose] shall be kept strictly confidential.\n2. Excludes public domain info or legal disclosures.\n3. Term: [2] years. Governing Law: India (Mumbai Jurisdiction).\n\nParty A: ____________   Party B: ____________" }
     ];
 
     const NOTES = [
-      { cat: "core", tag: "Constitutional Law", title: "Writs Under Articles 32 & 226 — Quick Revision Sheet", summary: "Habeas Corpus, Mandamus, Prohibition, Certiorari & Quo Warranto with key distinctions.", body: "WRITS IN INDIA (ARTICLES 32 & 226)\n\n1. HABEAS CORPUS ('To have the body'): Protects against illegal detention. Can be issued against both State and private individuals.\n2. MANDAMUS ('We command'): Directs a public official/body to perform a mandatory public duty.\n3. PROHIBITION: Issued by a higher court to a lower court/tribunal to prevent it from exceeding jurisdiction (before decision).\n4. CERTIORARI: Quashes an order already passed by a lower court/tribunal without jurisdiction or with error apparent on the face of record.\n5. QUO WARRANTO ('By what authority'): Challenges the legality of a person's claim to a public office.\n\nKEY EXAM TIP: Article 226 (High Court) is WIDER than Article 32 (Supreme Court) because HCs can issue writs for both Fundamental Rights AND 'any other purpose' (legal rights)." },
-      { cat: "core", tag: "Criminal Law", title: "BNS, BNSS & BSA — Key Changes Every Student Must Know", summary: "High-yield comparison points between old IPC/CrPC/IEA and the 2023 Criminal Laws.", body: "HIGH-YIELD CHANGES IN NEW CRIMINAL LAWS (2023)\n\n• BNS (replaces IPC): Reduced from 511 to 358 sections. Introduces 'Community Service' as a punishment, defines 'Organised Crime' & 'Terrorist Act', and replaces Sedition (124A) with Section 152.\n• BNSS (replaces CrPC): Statutory recognition to Zero FIR & e-FIR; mandatory videography of search & seizure; mandatory forensic expert visit for offences punishable with 7+ years; audio-video trials.\n• BSA (replaces IEA): Electronic/digital records are now explicitly Primary Evidence (Section 57/61); Section 63 replaces Section 65B for electronic evidence certificates." },
-      { cat: "llm", tag: "LL.M. Business Law", title: "Essential Elements of a Valid Contract (Sec. 10, ICA 1872)", summary: "Concise LL.B. & LL.M. answer framework with landmark cases.", body: "SECTION 10 — INDIAN CONTRACT ACT, 1872\n\nAll agreements are contracts if made by:\n1. Free Consent (Sec. 14 — free from Coercion, Undue Influence, Fraud, Misrepresentation, Mistake).\n2. Competent Parties (Sec. 11 — Major, Sound Mind, Not Disqualified; see Mohori Bibee v. Dharmodas Ghose).\n3. Lawful Consideration & Lawful Object (Sec. 23).\n4. Not expressly declared void.\n\nLANDMARK CASES TO CITE:\n• Balfour v. Balfour (Intention to create legal relations)\n• Carlill v. Carbolic Smoke Ball Co. (General offer)\n• Lalman Shukla v. Gauri Dutt (Communication of offer)" },
-      { cat: "aibe", tag: "AIBE Exam Prep", title: "AIBE Open-Book Strategy: How to Clear on First Attempt", summary: "Practical bare-act indexing and time-management strategy for Bar Exam candidates.", body: "AIBE OPEN-BOOK STRATEGY\n\n1. CARRY UNANNOTATED BARE ACTS ONLY: No short notes or comments inside bare acts.\n2. MASTER THE INDEX (TABLE OF CONTENTS): 60%+ questions can be solved in under 45 seconds if you know which Act and Chapter a topic sits in.\n3. HIGH-WEIGHTAGE SUBJECTS:\n   • Constitutional Law (10 marks)\n   • Criminal Procedure / BNSS & IPC / BNS (18 marks combined)\n   • CPC (10 marks) & Evidence / BSA (8 marks)\n   • Contract, Family Law & Professional Ethics.\n4. NO NEGATIVE MARKING: Attempt all 100 questions." }
+      { tag: "Constitutional Law", title: "Writs (Articles 32 & 226) Sheet", short: "Habeas Corpus, Mandamus, Prohibition, Certiorari & Quo Warranto.", body: "WRITS IN INDIA\n1. Habeas Corpus: Against illegal detention (State & private).\n2. Mandamus: Commands performance of a mandatory public duty.\n3. Prohibition: Stops a lower court/tribunal from exceeding jurisdiction.\n4. Certiorari: Quashes an order passed without jurisdiction.\n5. Quo Warranto: Challenges illegal claim to a public office.\n\nTIP: Art. 226 (HC) is wider than Art. 32 (SC) as it covers both Fundamental & legal rights." },
+      { tag: "Criminal Law", title: "BNS, BNSS & BSA High-Yield Notes", short: "Key shifts from IPC, CrPC & Indian Evidence Act.", body: "NEW CRIMINAL LAWS (2023)\n• BNS: 358 sections; introduces Community Service, Organised Crime; Sec. 152 replaces Sedition.\n• BNSS: Statutory Zero FIR & e-FIR; mandatory videography of search & seizure; audio-video trials.\n• BSA: Electronic records are Primary Evidence (Sec. 57/61); Sec. 63 replaces Sec. 65B." },
+      { tag: "LL.M. Business Law", title: "Valid Contract (Sec. 10, ICA 1872)", short: "Exam framework with landmark cases.", body: "SECTION 10 ESSENTIALS\n1. Free Consent (Sec. 14)\n2. Competent Parties (Sec. 11 — Mohori Bibee v. Dharmodas Ghose)\n3. Lawful Consideration & Object (Sec. 23)\n4. Not expressly void.\n\nCASES: Balfour v. Balfour, Carlill v. Carbolic Smoke Ball Co." },
+      { tag: "AIBE Prep", title: "AIBE Open-Book Strategy", short: "Bare-act indexing and time-management guide.", body: "AIBE STRATEGY\n1. Carry only unannotated Bare Acts.\n2. Master the Index (Table of Contents) to find sections in <45 seconds.\n3. Prioritize Constitution, BNS/BNSS, CPC, BSA, Contract & Ethics.\n4. No negative marking — attempt all 100 questions." }
     ];
 
+    // Renderers
     function renderPractice() {
       document.getElementById('practice-grid').innerHTML = PRACTICE.map((p, i) => `
-        <div class="bento-card clickable-card" onclick="openModal('${p.tag}', '${p.title}', PRACTICE[${i}].full)">
-          <span class="status-pill">${p.tag}</span>
-          <h3 class="serif" style="font-size: 1.7rem; margin-bottom: 0.45rem;">${p.title}</h3>
-          <p style="color: var(--muted); font-size: 0.9rem;">${p.short}</p>
-          <span class="learn-more">View scope →</span>
+        <div class="card clickable" onclick="openModal('${p.tag}','${p.title}',PRACTICE[${i}].full)">
+          <span class="tag">${p.tag}</span><h3 class="serif">${p.title}</h3><p>${p.short}</p>
+          <span class="card-link">View scope →</span>
         </div>`).join('');
-      attachGlow();
+      bindSpotlight();
     }
 
     function renderActs() {
-      const q = document.getElementById('acts-search').value.toLowerCase();
-      const list = ACTS.filter(a => (filters.acts === 'all' || a.cat === filters.acts) && (a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)));
-      document.getElementById('acts-grid').innerHTML = list.length ? list.map(a => `
-        <div class="bento-card">
-          <span class="status-pill">${a.type}</span>
-          <h3 class="serif" style="font-size: 1.55rem; margin-bottom: 0.4rem;">${a.title}</h3>
-          <p style="color: var(--muted); font-size: 0.88rem; margin-bottom: 1rem;">${a.desc}</p>
-          <a href="${a.url}" target="_blank" class="btn btn-primary" style="font-size: 0.8rem; padding: 0.55rem 1rem;">Official Act / PDF ↗</a>
-        </div>`).join('') : `<p style="color: var(--muted);">No matching acts found.</p>`;
-      attachGlow();
+      const q = document.getElementById('acts-q').value.toLowerCase();
+      const labels = { en: '⬇ English', hi: '⬇ हिन्दी', mr: '⬇ मराठी', ur: '⬇ اردو' };
+      const list = ACTS.filter(a => (actCat === 'all' || a.cat === actCat) && (a.title.toLowerCase().includes(q) || a.desc.toLowerCase().includes(q)));
+      document.getElementById('acts-grid').innerHTML = list.map(a => `
+        <div class="card">
+          <span class="tag">${a.type}</span><h3 class="serif">${a.title}</h3><p style="margin-bottom:1rem;">${a.desc}</p>
+          <div class="btn-row">${Object.entries(a.pdfs).map(([l, u]) => `<a href="${u}" target="_blank" rel="noopener" class="btn ${l==='en'?'btn-primary':'btn-ghost'}" style="padding:0.45rem 0.8rem;font-size:0.78rem;">${labels[l]}</a>`).join('')}</div>
+        </div>`).join('') || `<p style="color:var(--muted);">No acts found.</p>`;
+      bindSpotlight();
     }
 
     function renderDrafts() {
-      const q = document.getElementById('drafts-search').value.toLowerCase();
-      const list = DRAFTS.filter(d => (filters.drafts === 'all' || d.cat === filters.drafts) && (d.title.toLowerCase().includes(q) || d.summary.toLowerCase().includes(q)));
-      document.getElementById('drafts-grid').innerHTML = list.length ? list.map(d => `
-        <div class="bento-card clickable-card" onclick="openModal('${d.tag}', '${d.title.replace(/'/g,"\\'")}', DRAFTS.find(x=>x.title==='${d.title.replace(/'/g,"\\'")}').body)">
-          <span class="status-pill">${d.tag}</span>
-          <h3 class="serif" style="font-size: 1.6rem; margin-bottom: 0.4rem;">${d.title}</h3>
-          <p style="color: var(--muted); font-size: 0.9rem;">${d.summary}</p>
-          <span class="learn-more">Open, Copy & Download Free →</span>
-        </div>`).join('') : `<p style="color: var(--muted);">No drafts found.</p>`;
-      attachGlow();
+      const q = document.getElementById('drafts-q').value.toLowerCase();
+      const list = DRAFTS.filter(d => d.title.toLowerCase().includes(q) || d.short.toLowerCase().includes(q));
+      document.getElementById('drafts-grid').innerHTML = list.map(d => `
+        <div class="card clickable" onclick="openModal('${d.tag}','${d.title}',DRAFTS.find(x=>x.title==='${d.title}').body)">
+          <span class="tag">${d.tag}</span><h3 class="serif">${d.title}</h3><p>${d.short}</p>
+          <span class="card-link">Open & Download Free →</span>
+        </div>`).join('');
+      bindSpotlight();
     }
 
     function renderStudents() {
-      const q = document.getElementById('students-search').value.toLowerCase();
-      const list = NOTES.filter(n => (filters.students === 'all' || n.cat === filters.students) && (n.title.toLowerCase().includes(q) || n.summary.toLowerCase().includes(q)));
-      document.getElementById('students-grid').innerHTML = list.length ? list.map(n => `
-        <div class="bento-card clickable-card" onclick="openModal('${n.tag}', '${n.title.replace(/'/g,"\\'")}', NOTES.find(x=>x.title==='${n.title.replace(/'/g,"\\'")}').body)">
-          <span class="status-pill">${n.tag}</span>
-          <h3 class="serif" style="font-size: 1.6rem; margin-bottom: 0.4rem;">${n.title}</h3>
-          <p style="color: var(--muted); font-size: 0.9rem;">${n.summary}</p>
-          <span class="learn-more">Read & Download Notes →</span>
-        </div>`).join('') : `<p style="color: var(--muted);">No notes found.</p>`;
-      attachGlow();
+      const q = document.getElementById('students-q').value.toLowerCase();
+      const list = NOTES.filter(n => n.title.toLowerCase().includes(q) || n.short.toLowerCase().includes(q));
+      document.getElementById('students-grid').innerHTML = list.map(n => `
+        <div class="card clickable" onclick="openModal('${n.tag}','${n.title}',NOTES.find(x=>x.title==='${n.title}').body)">
+          <span class="tag">${n.tag}</span><h3 class="serif">${n.title}</h3><p>${n.short}</p>
+          <span class="card-link">Read & Download Notes →</span>
+        </div>`).join('');
+      bindSpotlight();
     }
 
-    async function loadDailyJudgments() {
+    async function loadJudgments() {
       const grid = document.getElementById('judgments-grid');
-      const fallback = [
-        { title: "Supreme Court e-SCR Official Repository", pubDate: "Updated Daily", link: "https://digiscr.sci.gov.in/", desc: "Search and download official Supreme Court of India reportable judgments in PDF." },
-        { title: "Bombay High Court Daily Orders & Judgments", pubDate: "Updated Daily", link: "https://bombayhighcourt.nic.in/ordqry.php", desc: "Access latest orders and reportable judgments from the Bombay High Court & Benches." }
-      ];
       try {
-        const res = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://www.livelaw.in/rss/top-stories");
-        const data = await res.json();
-        const items = (data.status === 'ok' && data.items?.length) ? data.items.slice(0, 6) : fallback;
-        grid.innerHTML = items.map(item => `
-          <div class="bento-card">
-            <span class="status-pill">${item.pubDate ? item.pubDate.split(' ')[0] : 'Latest Update'}</span>
-            <h3 class="serif" style="font-size: 1.45rem; margin-bottom: 0.5rem;">${item.title}</h3>
-            <a href="${item.link}" target="_blank" class="learn-more">Read Full Update / Judgment ↗</a>
-          </div>`).join('');
-      } catch {
-        grid.innerHTML = fallback.map(item => `
-          <div class="bento-card">
-            <span class="status-pill">${item.pubDate}</span>
-            <h3 class="serif" style="font-size: 1.5rem; margin-bottom: 0.5rem;">${item.title}</h3>
-            <p style="color: var(--muted); font-size: 0.9rem;">${item.desc}</p>
-            <a href="${item.link}" target="_blank" class="learn-more">Open Official Portal ↗</a>
-          </div>`).join('');
-      }
-      attachGlow();
+        const r = await fetch("https://api.rss2json.com/v1/api.json?rss_url=https://www.livelaw.in/rss/top-stories");
+        const d = await r.json();
+        if (d.status === 'ok' && d.items?.length) {
+          grid.innerHTML = d.items.slice(0, 6).map(i => `
+            <div class="card">
+              <span class="tag">${i.pubDate.split(' ')[0]}</span>
+              <h3 class="serif" style="font-size:1.35rem;">${i.title}</h3>
+              <a href="${i.link}" target="_blank" class="card-link">Read Full Update ↗</a>
+            </div>`).join('');
+          bindSpotlight(); return;
+        }
+      } catch {}
+      grid.innerHTML = `<div class="card"><h3 class="serif">Official Court Portals</h3><p>Use the Supreme Court e-SCR or Bombay HC buttons above for today's reportable judgments.</p></div>`;
     }
 
-    function setFilter(section, val, btn) {
-      filters[section] = val;
-      btn.parentElement.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+    // Sliding Pill Glider Logic
+    function moveGlider(btn) {
+      const g = document.getElementById('seg-glider');
+      g.style.width = btn.offsetWidth + 'px';
+      g.style.transform = `translateX(${btn.offsetLeft - 5.6}px)`;
+    }
+    function switchTab(name, btn) {
+      document.querySelectorAll('.seg-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.panel').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
-      if (section === 'acts') renderActs();
-      if (section === 'drafts') renderDrafts();
-      if (section === 'students') renderStudents();
+      document.getElementById('tab-' + name).classList.add('active');
+      moveGlider(btn);
+    }
+    function switchSub(name, btn) {
+      document.querySelectorAll('#tab-library > .sub-tabs .sub-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.sub-panel').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('sub-' + name).classList.add('active');
+    }
+    function setCat(sec, val, btn) {
+      actCat = val;
+      btn.parentElement.querySelectorAll('.sub-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      renderActs();
+    }
+    function toggleMenu(open) {
+      const el = document.getElementById('menu-overlay');
+      el.classList.toggle('open', open);
+      el.querySelectorAll('button').forEach((b, i) => b.style.transitionDelay = open ? (i * 45) + 'ms' : '0ms');
+    }
+    function jumpTo(tab, sub) {
+      toggleMenu(false);
+      const tabBtn = document.querySelector(`.seg-btn[data-tab="${tab}"]`);
+      if (tabBtn) switchTab(tab, tabBtn);
+      if (sub) {
+        const subBtn = document.querySelector(`.sub-btn[data-sub="${sub}"]`);
+        if (subBtn) switchSub(sub, subBtn);
+      }
+      document.getElementById('seg-nav').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function switchWorkspace(target) {
-      document.querySelectorAll('.ws-tab').forEach(t => t.classList.toggle('active', t.dataset.target === target));
-      document.querySelectorAll('.ws-panel').forEach(p => p.classList.toggle('active', p.id === 'panel-' + target));
-      document.getElementById('workspace').scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }
-
+    // Modal & Utilities
     function openModal(tag, title, body) {
-      currentModalTitle = title; currentModalText = body;
-      document.getElementById('modal-tag').textContent = tag;
-      document.getElementById('modal-title').textContent = title;
-      document.getElementById('modal-body').textContent = body;
+      modalTitle = title; modalText = body;
+      document.getElementById('m-tag').textContent = tag;
+      document.getElementById('m-title').textContent = title;
+      document.getElementById('m-body').textContent = body;
       document.getElementById('modal').classList.add('open');
     }
     function closeModal() { document.getElementById('modal').classList.remove('open'); }
-
-    function copyModalContent() { copyText(currentModalText, 'Copied to clipboard!'); }
-    function downloadModalDoc() {
-      const blob = new Blob([currentModalTitle + "\n\n" + currentModalText], { type: 'application/msword' });
+    function downloadDoc() {
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = currentModalTitle.replace(/[^a-z0-9]/gi, '_') + '.doc';
-      a.click();
-      showToast('Downloaded as Word (.doc)!');
+      a.href = URL.createObjectURL(new Blob([modalTitle + "\n\n" + modalText], { type: 'application/msword' }));
+      a.download = modalTitle.replace(/[^a-z0-9]/gi, '_') + '.doc';
+      a.click(); showToast('Downloaded (.doc)!');
     }
-
     function toggleTheme() {
-      const root = document.documentElement;
-      const isDark = root.getAttribute('data-theme') === 'dark';
-      root.setAttribute('data-theme', isDark ? 'light' : 'dark');
-      document.getElementById('theme-btn').textContent = isDark ? '☾ Dark' : '☀ Light';
+      const r = document.documentElement, isD = r.getAttribute('data-theme') === 'dark';
+      r.setAttribute('data-theme', isD ? 'light' : 'dark');
+      document.getElementById('theme-btn').textContent = isD ? '☾ Dark' : '☀ Light';
     }
+    function showToast(m) { const t = document.getElementById('toast'); t.textContent = m; t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2200); }
+    function copyText(txt, m) { navigator.clipboard.writeText(txt); showToast(m); }
 
-    function showToast(msg) {
-      const t = document.getElementById('toast');
-      t.textContent = msg; t.classList.add('show');
-      setTimeout(() => t.classList.remove('show'), 2200);
-    }
-    function copyText(text, msg) { navigator.clipboard.writeText(text); showToast(msg); }
-
-    function attachGlow() {
-      document.querySelectorAll('.bento-card').forEach(card => {
-        card.onmousemove = e => {
-          const r = card.getBoundingClientRect();
-          card.style.setProperty('--x', (e.clientX - r.left) + 'px');
-          card.style.setProperty('--y', (e.clientY - r.top) + 'px');
-        };
+    // Spotlight + Magnetic Motion
+    function bindSpotlight() {
+      document.querySelectorAll('.card').forEach(c => {
+        c.onmousemove = e => { const r = c.getBoundingClientRect(); c.style.setProperty('--x', (e.clientX - r.left) + 'px'); c.style.setProperty('--y', (e.clientY - r.top) + 'px'); };
       });
     }
+    document.querySelectorAll('.magnetic').forEach(btn => {
+      btn.onmousemove = e => {
+        const r = btn.getBoundingClientRect();
+        btn.style.transform = `translate(${(e.clientX - r.left - r.width/2)*0.18}px, ${(e.clientY - r.top - r.height/2)*0.18}px)`;
+      };
+      btn.onmouseleave = () => btn.style.transform = 'translate(0,0)';
+    });
 
-    renderPractice(); renderActs(); renderDrafts(); renderStudents(); loadDailyJudgments();
+    // Interactive Motion Canvas
+    const c = document.getElementById('motion-canvas'), ctx = c.getContext('2d');
+    let pts = [], mouse = { x: -999, y: -999 };
+    const resize = () => { c.width = innerWidth; c.height = innerHeight; moveGlider(document.querySelector('.seg-btn.active')); };
+    window.addEventListener('resize', resize);
+    window.addEventListener('mousemove', e => { mouse.x = e.clientX; mouse.y = e.clientY; });
+    for (let i = 0; i < 42; i++) pts.push({ x: Math.random()*innerWidth, y: Math.random()*innerHeight, vx: (Math.random()-.5)*.35, vy: (Math.random()-.5)*.35 });
+    (function draw() {
+      ctx.clearRect(0, 0, c.width, c.height);
+      pts.forEach((p, i) => {
+        p.x += p.vx; p.y += p.vy;
+        if (p.x < 0 || p.x > c.width) p.vx *= -1;
+        if (p.y < 0 || p.y > c.height) p.vy *= -1;
+        ctx.beginPath(); ctx.arc(p.x, p.y, 1.5, 0, 6.28); ctx.fillStyle = 'rgba(16,185,129,0.35)'; ctx.fill();
+        const dm = Math.hypot(p.x - mouse.x, p.y - mouse.y);
+        if (dm < 150) { ctx.beginPath(); ctx.strokeStyle = `rgba(16,185,129,${0.2*(1-dm/150)})`; ctx.moveTo(p.x, p.y); ctx.lineTo(mouse.x, mouse.y); ctx.stroke(); }
+        for (let j = i+1; j < pts.length; j++) {
+          const d = Math.hypot(p.x - pts[j].x, p.y - pts[j].y);
+          if (d < 120) { ctx.beginPath(); ctx.strokeStyle = `rgba(16,185,129,${0.08*(1-d/120)})`; ctx.moveTo(p.x, p.y); ctx.lineTo(pts[j].x, pts[j].y); ctx.stroke(); }
+        }
+      });
+      requestAnimationFrame(draw);
+    })();
+
+    renderPractice(); renderActs(); renderDrafts(); renderStudents(); loadJudgments();
+    window.onload = resize;
   </script>
 </body>
 </html>
